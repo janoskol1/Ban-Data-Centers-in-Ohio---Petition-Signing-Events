@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Ohio Petition Drive 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:#f4f6fb;color:#0f172a;}
+input,select,button{font-family:inherit;}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 55%,#1d4ed8 100%);color:#fff;padding:2.5rem 2rem 2rem;}
+.hero-inner{max-width:980px;margin:0 auto;}
+.hero h1{font-size:clamp(22px,4vw,36px);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:8px;}
+.hero h1 span{color:#60a5fa;}
+.hero p{font-size:14px;opacity:.7;max-width:400px;line-height:1.6;}
+.stats{display:flex;gap:20px;flex-wrap:wrap;}
+.stat .n{font-size:28px;font-weight:800;}
+.stat .l{font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.08em;}
+.search-wrap{position:relative;max-width:520px;margin-top:1.25rem;}
+.search-wrap span{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:16px;}
+.search-wrap input{width:100%;height:48px;padding-left:42px;padding-right:14px;border-radius:12px;border:none;background:rgba(255,255,255,.13);color:#fff;font-size:15px;outline:none;}
+.search-wrap input::placeholder{color:rgba(255,255,255,.6);}
+.search-wrap input:focus{background:rgba(255,255,255,.2);}
+.going-badge{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,.15);border:1px solid rgba(52,211,153,.3);padding:6px 14px;border-radius:20px;font-size:13px;color:#a7f3d0;}
+.filterbar{background:#fff;border-bottom:1px solid #e8edf2;position:sticky;top:0;z-index:50;}
+.filterbar-inner{max-width:980px;margin:0 auto;padding:.6rem 1.5rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.filterbar select{height:34px;padding:0 8px;border-radius:20px;border:1.5px solid #e2e8f0;background:#fff;font-size:12px;color:#374151;outline:none;cursor:pointer;}
+.clear-btn{height:34px;padding:0 12px;border-radius:20px;border:1.5px solid #fca5a5;background:#fef2f2;color:#dc2626;font-size:12px;font-weight:600;cursor:pointer;}
+.view-toggle{margin-left:auto;display:flex;gap:3px;background:#f1f5f9;border-radius:10px;padding:3px;}
+.view-btn{padding:5px 12px;border-radius:7px;border:none;background:transparent;color:#64748b;font-size:12px;cursor:pointer;}
+.view-btn.active{background:#fff;color:#1e3a5f;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.1);}
+.main{max-width:980px;margin:0 auto;padding:1.5rem 1.5rem 4rem;}
+.timeline{background:#fff;border-radius:14px;border:1.5px solid #e2e8f0;padding:1rem;margin-bottom:1rem;}
+.timeline-label{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.week-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px;}
+.week-btn{padding:8px 4px;border-radius:10px;border:1.5px solid #e2e8f0;background:#fafafa;cursor:pointer;text-align:center;transition:all .15s;}
+.week-btn.active{border-color:#2563eb;background:#eff6ff;}
+.week-btn .wl{font-size:9px;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:2px;}
+.week-btn.active .wl{color:#2563eb;}
+.week-btn .wd{font-size:9px;color:#64748b;margin-bottom:4px;}
+.week-btn.active .wd{color:#1d4ed8;}
+.week-btn .wn{font-size:14px;font-weight:700;color:#374151;}
+.week-btn.active .wn{color:#1d4ed8;}
+.week-btn .ws{font-size:9px;color:#94a3b8;}
+.week-btn.active .ws{color:#2563eb;}
+.tl-bar{height:5px;background:#f1f5f9;border-radius:6px;position:relative;overflow:hidden;}
+.tl-tick{position:absolute;top:0;width:2px;height:100%;background:#2563eb;opacity:.35;}
+.tl-note{font-size:10px;color:#94a3b8;margin-top:3px;text-align:center;}
+.result-note{font-size:13px;color:#64748b;margin:0 0 1rem;font-weight:500;}
+.result-note a{color:#2563eb;cursor:pointer;font-weight:600;text-decoration:none;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+.card{background:#fff;border-radius:16px;border:1.5px solid #e8edf2;padding:1rem;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(37,99,235,.12);border-color:#2563eb;}
+.card.going{border:2px solid #2563eb;}
+.card .going-tag{position:absolute;top:0;right:0;background:#2563eb;color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-bottom-left-radius:9px;letter-spacing:.05em;}
+.card .urgency{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.card .region{font-size:10px;color:#94a3b8;}
+.card h3{font-size:14px;font-weight:700;color:#0f172a;line-height:1.3;margin:7px 0 2px;}
+.card .sub{font-size:12px;color:#64748b;margin-bottom:7px;}
+.card .meta{display:flex;gap:10px;font-size:11px;color:#475569;margin-bottom:10px;flex-wrap:wrap;}
+.card .rsvp-btn{width:100%;height:40px;border-radius:10px;border:none;color:#fff;font-size:13px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#1e3a5f,#2563eb);}
+.card .rsvp-btn.going{background:#eff6ff;color:#2563eb;}
+.empty{text-align:center;padding:4rem 2rem;color:#64748b;}
+.empty .icon{font-size:44px;margin-bottom:12px;}
+.empty p{font-size:16px;margin-bottom:12px;}
+.empty button{padding:10px 20px;border-radius:20px;border:1.5px solid #e2e8f0;background:#fff;cursor:pointer;font-size:14px;color:#374151;}
+/* Modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:999;padding:1rem;}
+.modal{background:#fff;border-radius:22px;width:100%;max-width:460px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.3);}
+.modal-head{background:linear-gradient(135deg,#0f172a,#1e3a5f);padding:1.5rem;color:#fff;position:relative;}
+.modal-head .close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:28px;text-align:center;}
+.modal-head .eyebrow{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:6px;}
+.modal-head h2{font-size:17px;font-weight:700;padding-right:36px;margin-bottom:4px;}
+.modal-head .sub{font-size:12px;opacity:.75;margin-bottom:10px;}
+.modal-head .tags{display:flex;gap:8px;flex-wrap:wrap;}
+.modal-head .tag{background:rgba(255,255,255,.15);color:#fff;font-size:11px;padding:4px 10px;border-radius:20px;}
+.modal-head .tag.urgent{font-weight:700;}
+.modal-body{padding:1.5rem;}
+.info-box{background:#f8fafc;border-radius:12px;padding:12px;margin-bottom:1rem;}
+.info-box .il{font-size:11px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+.info-box .iv{font-size:13px;color:#475569;margin-bottom:6px;}
+.info-box .note{font-size:12px;color:#64748b;margin-bottom:6px;}
+.info-box a{font-size:12px;color:#2563eb;text-decoration:none;font-weight:600;}
+.field{margin-bottom:10px;}
+.field label{display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;}
+.field label span{font-weight:400;color:#94a3b8;text-transform:none;}
+.field input{width:100%;height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #e2e8f0;font-size:15px;outline:none;color:#111;}
+.field input:focus{border-color:#2563eb;}
+.err{font-size:13px;color:#dc2626;font-weight:500;margin-bottom:8px;}
+.modal-btns{display:flex;gap:10px;margin-top:1rem;}
+.modal-btns .cancel{flex:1;height:48px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;color:#64748b;font-size:14px;cursor:pointer;}
+.modal-btns .confirm{flex:2;height:48px;border-radius:12px;border:none;background:linear-gradient(135deg,#1e3a5f,#2563eb);color:#fff;font-size:15px;font-weight:700;cursor:pointer;}
+.spam-note{margin-top:8px;font-size:11px;color:#94a3b8;text-align:center;}
+.success-icon{width:56px;height:56px;border-radius:50%;background:#dcfce7;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:26px;}
+.cal-btns{display:grid;gap:10px;margin-bottom:1rem;}
+.cal-btn{height:50px;border-radius:12px;border:1.5px solid #e2e8f0;background:#fff;color:#1e3a5f;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;}
+.done-btn{width:100%;height:46px;border-radius:12px;border:none;background:linear-gradient(135deg,#1e3a5f,#2563eb);color:#fff;font-size:15px;font-weight:700;cursor:pointer;}
+/* Calendar view */
+.cal-view{background:#fff;border-radius:16px;border:1.5px solid #e2e8f0;overflow:hidden;}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;border-bottom:1px solid #e8edf2;}
+.cal-nav button{background:none;border:1.5px solid #e2e8f0;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:13px;color:#374151;}
+.cal-nav h3{font-size:16px;font-weight:700;}
+.cal-days-hdr{display:grid;grid-template-columns:repeat(7,1fr);border-bottom:1px solid #e8edf2;}
+.cal-days-hdr div{padding:7px 0;text-align:center;font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-cell{min-height:76px;padding:5px;border-right:.5px solid #f1f5f9;border-bottom:.5px solid #f1f5f9;background:#fff;}
+.cal-cell.empty{background:#fafafa;}
+.cal-cell.has-events{background:#f0f7ff;}
+.cal-day{font-size:12px;color:#374151;margin-bottom:2px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.cal-day.today{background:#dbeafe;color:#2563eb;font-weight:800;}
+.cal-ev{font-size:9px;font-weight:600;color:#fff;background:#2563eb;border-radius:4px;padding:2px 4px;margin-bottom:2px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cal-ev.going{background:#16a34a;}
+.cal-more{font-size:9px;color:#2563eb;font-weight:600;}
+/* Map view */
+#map{height:420px;border-radius:16px;overflow:hidden;border:2px solid #e2e8f0;}
+.map-legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:#64748b;flex-wrap:wrap;}
+.legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:5px;}
+/* Bottom sections */
+.bottom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:3rem;}
+.bottom-card{border-radius:20px;padding:2rem;color:#fff;}
+.bottom-card h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+.bottom-card p{font-size:13px;opacity:.75;line-height:1.6;margin-bottom:1.25rem;}
+.bottom-card .bc-btn{display:inline-block;padding:10px 22px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;}
+.bc-dark{background:linear-gradient(135deg,#0f172a,#1e3a5f);}
+.bc-green{background:linear-gradient(135deg,#064e3b,#059669);}
+.bc-blue{background:linear-gradient(135deg,#1e3a5f,#0ea5e9);}
+.add-form{display:grid;gap:8px;margin-top:1rem;}
+.add-form input,.add-form select{width:100%;height:38px;padding:0 12px;border-radius:8px;border:none;background:rgba(255,255,255,.9);color:#1e3a5f;font-size:13px;font-family:inherit;outline:none;}
+.add-form input::placeholder{color:rgba(255,255,255,.5);}
+.add-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.add-form .submit-btn{width:100%;height:40px;border-radius:10px;border:none;background:#fff;color:#064e3b;font-size:13px;font-weight:700;cursor:pointer;margin-top:4px;}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+// -- Helpers ------------------------------------------------------------------
+const TODAY = new Date("2026-05-16");
+function iso(d){return d.toISOString().slice(0,10);}
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function fmtLong(s){return new Date(s+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});}
+function fmtShort(s){return new Date(s+"T12:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+function fmtMed(s){return new Date(s+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});}
+function fmtTime(t){const[h,m]=t.split(":").map(Number);return`${h%12||12}:${String(m).padStart(2,"0")} ${h>=12?"PM":"AM"}`;}
+function daysUntil(s){return Math.ceil((new Date(s+"T12:00:00")-TODAY)/86400000);}
+function rdates(start,end,days,skip=[]){
+  const out=[],cur=new Date(start);
+  while(cur<=end){if(days.includes(cur.getDay())&&!skip.includes(iso(cur)))out.push(iso(cur));cur.setDate(cur.getDate()+1);}
+  return out;
+}
+const M0=new Date("2026-05-16"),M1=new Date("2026-05-31");
+const J0=new Date("2026-06-01"),J1=new Date("2026-06-30");
+
+// -- Storage ------------------------------------------------------------------
+function loadR(){try{return JSON.parse(localStorage.getItem("ohpet5")||"{}");}catch{return{};}}
+function loadCustomEvents(){try{return JSON.parse(localStorage.getItem("ohpet_custom")||"[]");}catch{return[];}}
+function saveCustomEvents(evs){try{localStorage.setItem("ohpet_custom",JSON.stringify(evs));}catch{}}
+function saveR(r){try{localStorage.setItem("ohpet5",JSON.stringify(r));}catch{}}
+let rsvps=loadR();
+
+// -- ICS ----------------------------------------------------------------------
+function buildICS(ev,name){
+  const dt=ev.date.replace(/-/g,"");
+  const[sh,sm]=ev.time.split(":").map(Number);
+  const[eh,em]=ev.end.split(":").map(Number);
+  const s=`${dt}T${String(sh).padStart(2,"0")}${String(sm).padStart(2,"0")}00`;
+  const e2=`${dt}T${String(eh).padStart(2,"0")}${String(em).padStart(2,"0")}00`;
+  return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OhioPetition//EN","BEGIN:VEVENT",
+    `UID:${ev.id}-${Date.now()}@ohpet`,
+    `DTSTART;TZID=America/New_York:${s}`,`DTEND;TZID=America/New_York:${e2}`,
+    `SUMMARY:Ohio Petition Signing - ${ev.title}`,
+    `DESCRIPTION:${ev.addr}, ${ev.city} OH${ev.note?'\\n'+ev.note:""}${name?'\\n\\nSee you, '+name+"!":""}`,
+    `LOCATION:${ev.addr}, ${ev.city}, OH`,"STATUS:CONFIRMED",
+    "BEGIN:VALARM","TRIGGER:-PT1H","ACTION:DISPLAY","DESCRIPTION:Petition signing in 1 hour!","END:VALARM",
+    "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:Petition signing tomorrow!","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+}
+function dlICS(ev,name){
+  const b=new Blob([buildICS(ev,name)],{type:"text/calendar"});
+  const u=URL.createObjectURL(b);
+  const a=document.createElement("a");a.href=u;a.download=`petition-${ev.city.toLowerCase().replace(/\s/g,"-")}.ics`;a.click();URL.revokeObjectURL(u);
+}
+function gcalUrl(ev){
+  const f=(s,t)=>s.replace(/-/g,"")+"T"+t.replace(":","")+"00";
+  return"https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:`Ohio Petition Signing - ${ev.title}`,dates:`${f(ev.date,ev.time)}/${f(ev.date,ev.end)}`,details:`${ev.note||""}\n\nAddress: ${ev.addr}, ${ev.city}, OH`,location:`${ev.addr}, ${ev.city}, OH`,ctz:"America/New_York"});
+}
+
+// -- Events -------------------------------------------------------------------
+let _id=0;
+function mk(title,addr,city,county,region,lat,lng,dates,time,end,note=""){
+  return dates.map(date=>({id:_id++,title,addr,city,county,region,lat,lng,date,time,end,note}));
+}
+const RAW=[
+  ...mk("421 Black River Lane","421 Black River Lane","Lorain","Lorain","Northeast",41.4525,-82.1824,["2026-06-05","2026-06-12"],"17:00","20:00"),
+  ...mk("421 Black River Lane","421 Black River Lane","Lorain","Lorain","Northeast",41.4525,-82.1824,["2026-06-26"],"16:30","20:00"),
+  ...mk("421 Black River Lane","421 Black River Lane","Lorain","Lorain","Northeast",41.4525,-82.1824,["2026-06-27"],"12:00","17:00"),
+  ...mk("Broadway Ave","Broadway Ave","Lorain","Lorain","Northeast",41.4553,-82.1774,["2026-06-13"],"11:00","15:00"),
+  ...mk("15118 Detroit Rd","15118 Detroit Rd","Lakewood","Cuyahoga","Northeast",41.482,-81.798,rdates(M0,M1,[1,2]),"09:00","16:00"),
+  ...mk("6527 Superior Ave","6527 Superior Ave","Cleveland","Cuyahoga","Northeast",41.509,-81.655,rdates(M0,M1,[4]),"10:00","19:00"),
+  ...mk("1615 E 25th St","1615 E 25th St","Cleveland","Cuyahoga","Northeast",41.499,-81.663,["2026-05-16"],"15:00","21:00"),
+  ...mk("4939 Broadway Ave","4939 Broadway Ave","Cleveland","Cuyahoga","Northeast",41.461,-81.646,["2026-05-21"],"17:00","19:30"),
+  ...mk("6705 Detroit Avenue","6705 Detroit Avenue","Cleveland","Cuyahoga","Northeast",41.485,-81.757,rdates(J0,J1,[3]),"10:00","20:00"),
+  ...mk("24000 Valley Pkwy","24000 Valley Pkwy","North Olmsted","Cuyahoga","Northeast",41.415,-81.92,["2026-05-16"],"09:00","14:00"),
+  ...mk("Downtown Berea Triangle","Downtown Berea Triangle","Berea","Cuyahoga","Northeast",41.366,-81.854,["2026-05-16"],"10:00","17:00"),
+  ...mk("6565 Brecksville Road","6565 Brecksville Road","Independence","Cuyahoga","Northeast",41.387,-81.639,["2026-05-22"],"14:30","19:00"),
+  ...mk("30 Public Square","30 Public Square","Willoughby","Lake","Northeast",41.64,-81.407,rdates(M0,M1,[6]),"10:00","12:00"),
+  ...mk("16600 Thompson Rd","16600 Thompson Rd","Thompson","Geauga","Northeast",41.675,-81.058,["2026-05-16"],"10:00","13:00"),
+  ...mk("16519 S Franklin St","16519 S Franklin St","Chagrin Falls","Geauga","Northeast",41.427,-81.391,["2026-05-17"],"13:00","15:00"),
+  ...mk("1174 Bryce Ave","1174 Bryce Ave","Aurora","Portage","Northeast",41.315,-81.346,rdates(J0,J1,[1,2]),"00:00","05:00"),
+  ...mk("11406 Vaughn Rd","11406 Vaughn Rd","Hiram","Portage","Northeast",41.315,-81.146,["2026-05-16"],"11:30","12:30"),
+  ...mk("1721 Greenville Road","1721 Greenville Road","Bristolville","Trumbull","Northeast",41.411,-80.869,rdates(J0,J1,[2,3,4,5,6]),"11:00","17:00"),
+  ...mk("125 David Grohl Alley","125 David Grohl Alley","Warren","Trumbull","Northeast",41.237,-80.818,["2026-06-05"],"19:00","22:00"),
+  ...mk("1105 Elm Street","1105 Elm Street","Youngstown","Mahoning","Northeast",41.104,-80.633,["2026-05-30"],"12:00","18:00"),
+  ...mk("622 West Main Street","622 West Main Street","Ravenna","Portage","Northeast",41.157,-81.242,rdates(M0,M1,[0]),"12:00","14:00"),
+  ...mk("3939 Granger Road","3939 Granger Road","Medina","Medina","Northeast",41.144,-81.839,rdates(M0,M1,[6]),"09:00","12:00"),
+  ...mk("2085 Front Street","2085 Front Street","Cuyahoga Falls","Summit","Northeast",41.133,-81.485,["2026-05-17"],"14:00","19:00"),
+  ...mk("1530 W Market St","1530 W Market St","Akron","Summit","Northeast",41.081,-81.559,["2026-05-17"],"08:30","11:00"),
+  ...mk("648647 E Market St","648647 E Market St","Akron","Summit","Northeast",41.081,-81.489,rdates(M0,M1,[4]),"09:15","13:00"),
+  ...mk("1289 Edison St NW","1289 Edison St NW","Hartville","Stark","Northeast",40.965,-81.338,rdates(M0,M1,[6]),"08:00","17:00"),
+  ...mk("215 Broadway","215 Broadway","Alliance","Stark","Northeast",40.915,-81.104,["2026-05-25"],"10:00","18:00"),
+  ...mk("611 N. Main St.","611 N. Main St.","North Canton","Stark","Northeast",40.876,-81.401,rdates(M0,M1,[5,6]),"11:00","17:00"),
+  ...mk("305 Wertz Ave. NW","305 Wertz Ave. NW","Canton","Stark","Northeast",40.804,-81.41,rdates(M0,M1,[0,6]),"11:00","17:00"),
+  ...mk("6655 Navarre RD SW","6655 Navarre RD SW","Navarre","Stark","Northeast",40.751,-81.481,rdates(M0,M1,[4,5,6]),"09:00","16:00"),
+  ...mk("1016 State Ave NE","1016 State Ave NE","Massillon","Stark","Northeast",40.797,-81.512,rdates(M0,M1,[1]),"08:00","16:00"),
+  ...mk("212 Federal Ave NW","212 Federal Ave NW","Massillon","Stark","Northeast",40.797,-81.522,rdates(M0,M1,[2,3,5]),"08:00","20:00"),
+  ...mk("Fourth Street","Fourth Street","Steubenville","Jefferson","Northeast",40.37,-80.634,["2026-06-05"],"18:00","23:00"),
+  ...mk("7565 Avon Beldon Rd","7565 Avon Beldon Road","North Ridgeville","Lorain","Northeast",41.389,-82.018,["2026-05-22"],"15:00","17:00","South Central Park - near chalk walk area"),
+  ...mk("Main Street - Norwalk Strawberry Festival","Main Street","Norwalk","Huron","North Central",41.244,-82.616,["2026-05-24"],"11:00","15:00"),
+  ...mk("200 Putnam St #3 - Cobbler Johns","200 Putnam St #3","Marietta","Washington","Southeast",39.415,-81.455,[...rdates(M0,M1,[1,2,3,4,5]),...rdates(J0,J1,[1,2,3,4,5])],"10:00","17:30","Mon-Fri during business hours"),
+  ...mk("23 Meadow Ln","23 Meadow Ln","Athens","Athens","Southeast",39.329,-82.101,rdates(M0,M1,[0,1,2,3,4,5,6]),"11:00","19:00"),
+  ...mk("18 N College St (Fri)","18 N College St","Athens","Athens","Southeast",39.327,-82.102,rdates(M0,M1,[5]),"12:00","15:00"),
+  ...mk("18 N College St (Mon)","18 N College St","Athens","Athens","Southeast",39.327,-82.102,rdates(M0,M1,[1]),"10:15","12:00"),
+  ...mk("18 N College St (Tue-Thu)","18 N College St","Athens","Athens","Southeast",39.327,-82.102,rdates(M0,M1,[2,3,4]),"10:15","16:00"),
+  ...mk("334 2nd Ave - Gallipolis City Park","334 2nd Ave","Gallipolis","Gallia","Southeast",38.82,-82.198,rdates(M0,M1,[6]),"16:00","18:00","STOP TO SIGN PETITION table on 2nd Ave side"),
+  ...mk("1 Public Square","1 Public Square","Mt. Vernon","Knox","Central",40.393,-82.482,rdates(M0,M1,[6]),"13:00","14:00"),
+  ...mk("1655 N County Rd 605","1655 N County Rd 605","Sunbury","Delaware","Central",40.243,-82.859,rdates(M0,M1,[4,6]),"10:00","18:00"),
+  ...mk("1 South Main Street","1 South Main Street","Johnstown","Licking","Central",40.15,-82.685,["2026-05-17"],"12:00","16:00"),
+  ...mk("State Street - Uptown Westerville","State Street","Westerville","Franklin","Central",40.126,-82.929,["2026-05-22"],"18:00","21:00"),
+  ...mk("240 S. State St.","240 S. State St.","Westerville","Franklin","Central",40.118,-82.929,["2026-05-16"],"10:00","11:30"),
+  ...mk("968 Columbus Avenue","968 Columbus Avenue","Marysville","Union","Central",40.233,-83.353,["2026-05-19","2026-05-26"],"16:00","20:00"),
+  ...mk("2933 Riverside Drive","2933 Riverside Drive","Columbus","Franklin","Central",39.987,-83.05,rdates(M0,M1,[1]),"17:00","19:30"),
+  ...mk("219 King Ave","219 King Ave","Columbus","Franklin","Central",39.987,-83.009,rdates(M0,M1,[0]),"11:00","18:00"),
+  ...mk("160 S High St","160 S High St","Columbus","Franklin","Central",39.959,-82.999,["2026-05-24"],"18:00","20:00"),
+  ...mk("101 Lockville Rd","101 Lockville Rd","Pickerington","Fairfield","Central",39.9,-82.752,["2026-05-18"],"16:30","19:30"),
+  ...mk("115 W Main St - Moonstone Circle","115 W Main St","Circleville","Pickaway","Central",39.602,-82.948,rdates(M0,M1,[0,1,2,3,4,5,6]),"12:00","19:00","Hours vary: Sun/Mon 12-5, Tue 11-6, Wed 12-6, Thu/Fri 12-7, Sat 10-5"),
+  ...mk("161 W. Main St. - Great American Jewelry (M-F)","161 W. Main St.","Circleville","Pickaway","Central",39.602,-82.948,rdates(M0,M1,[1,2,3,4,5]),"10:00","17:30","Ask for Shane"),
+  ...mk("161 W. Main St. - Great American Jewelry (Sat)","161 W. Main St.","Circleville","Pickaway","Central",39.602,-82.948,rdates(M0,M1,[6]),"10:00","14:00","Ask for Shane"),
+  ...mk("295 Park St - Lyons Farmers Market","295 Park Street","Lyons","Fulton","Northwest",41.694,-84.072,["2026-05-16"],"16:00","20:00"),
+  ...mk("400 Water St. - Toledo Heart Walk","400 Water St.","Toledo","Lucas","Northwest",41.653,-83.538,["2026-05-17"],"08:00","11:00","Look for the No Data Center clipboard"),
+  ...mk("491 W. Dussell - Panera Bread","491 W. Dussell","Maumee","Lucas","Northwest",41.569,-83.66,rdates(M0,M1,[5]),"13:00","16:00"),
+  ...mk("1406 Key St. - Lucas County Fairgrounds","1406 Key St.","Maumee","Lucas","Northwest",41.581,-83.644,["2026-05-16"],"12:00","17:00","Whiskers and Wildflowers Market"),
+  ...mk("309 Conant St. - Village Idiot","309 Conant St.","Maumee","Lucas","Northwest",41.57,-83.653,[...rdates(M0,M1,[5]),"2026-05-27"],"17:30","19:30"),
+  ...mk("120 W. Dudley St. - Tamara TCM","120 W. Dudley St.","Maumee","Lucas","Northwest",41.573,-83.654,rdates(M0,M1,[1,2,3,4,5]),"09:00","19:00"),
+  ...mk("3277 County Hwy 56 - Bloomers Nursery","3277 County Hwy 56","Woodville","Sandusky","Northwest",41.455,-83.363,["2026-05-16"],"12:00","17:00","In tent near outside entrance"),
+  ...mk("103 W Main St - Woodville Time Travelers","103 W Main Street","Woodville","Sandusky","Northwest",41.45,-83.363,rdates(M0,M1,[2,3,4,5,6]),"11:00","17:00"),
+  ...mk("101 E Main St - Woodville Library","101 E Main Street","Woodville","Sandusky","Northwest",41.45,-83.363,rdates(M0,M1,[1]),"18:30","20:30","Look for balloons"),
+  ...mk("1101 N. Jefferson St - Delphos Stadium Park","1101 N. Jefferson St","Delphos","Allen","Northwest",40.845,-84.344,["2026-05-17"],"14:00","18:00"),
+  ...mk("630 Dewey St - Hair Klinique","630 Dewey St","Delphos","Allen","Northwest",40.844,-84.344,rdates(M0,M1,[3,4],["2026-05-22","2026-05-29"]),"12:00","18:00","See Katherine Jones"),
+  ...mk("3350 E. Bluelick Rd. - Bluelick Clark Station","3350 E. Bluelick Rd.","Lima","Allen","Northwest",40.743,-84.065,rdates(M0,M1,[4]),"15:30","18:30","Cancelled if inclement weather"),
+  ...mk("1902 N. West - Kuper Tobacco","1902 N. West","Lima","Allen","Northwest",40.753,-84.115,rdates(M0,M1,[4]),"15:00","18:00"),
+  ...mk("2818 Elida Rd - DG Vape","2818 Elida Rd","Lima","Allen","Northwest",40.753,-84.155,rdates(M0,M1,[5]),"15:00","19:00","Park around back, use back entrance"),
+  ...mk("3469 W Elm St - Modern Health","3469 W Elm St","Lima","Allen","Northwest",40.743,-84.145,rdates(M0,M1,[1,2,3,4]),"11:00","14:00","See Sommer inside"),
+  ...mk("3745 Shawnee Rd - Colors by Keith Davis","3745 Shawnee Rd #102","Lima","Allen","Northwest",40.733,-84.135,rdates(M0,M1,[2]),"15:00","18:00"),
+  ...mk("303 N Main St - Mercer County Library","303 N Main St","Celina","Mercer","Northwest",40.549,-84.57,rdates(M0,M1,[6]),"13:00","15:00"),
+  ...mk("1 Heritage Dr - Heritage Park","1 Heritage Dr","Wapakoneta","Auglaize","Northwest",40.564,-84.194,rdates(M0,M1,[5]),"18:00","21:30","Party in the Park"),
+  ...mk("142 W. Chillicothe Ave - near Farmers Market","142 W. Chillicothe Ave","Bellefontaine","Logan","Northwest",40.361,-83.76,rdates(M0,M1,[6]),"09:30","12:00","On sidewalk outside Farmers Market"),
+  ...mk("20737 State Route 34 - Our Home","20737 State Route 34","Stryker","Williams","Northwest",41.502,-84.409,rdates(M0,M1,[0,5,6]),"06:00","23:45","On the hill"),
+  ...mk("122 Miami St East - Broken Melody Records","122 Miami St East","Urbana","Champaign","Southwest",40.108,-83.754,rdates(M0,M1,[3,4]),"13:00","15:00","Retail store, signing inside with owner"),
+  ...mk("1501 E Ash St - Piqua Harley Davidson","1501 E Ash St","Piqua","Miami","Southwest",40.155,-84.224,["2026-05-16"],"09:30","12:00","Look for the signs, ask for Barbara"),
+  ...mk("Glen Helen - Sun and Moon Poetry Festival","Glen Helen","Yellow Springs","Greene","Southwest",39.803,-83.887,rdates(M0,M1,[6]),"09:00","09:15"),
+  ...mk("440 W Main St. - Greene Co Democratic Party","440 W Main St.","Fairborn","Greene","Southwest",39.824,-84.032,rdates(M0,M1,[4,5,6]),"12:00","16:00"),
+  ...mk("600 E 2nd St - 2nd Street Market","600 E 2nd St","Dayton","Montgomery","Southwest",39.762,-84.189,["2026-05-30"],"09:00","13:00","North side near Webster and E 2nd"),
+  ...mk("29 E. High Street - Uptown Oxford","29 E. High Street","Oxford","Butler","Southwest",39.507,-84.745,rdates(M0,M1,[6]),"14:00","16:00"),
+  ...mk("100 High Street - Butler Co Farmers Market","100 High Street","Hamilton","Butler","Southwest",39.4,-84.561,rdates(M0,M1,[4]),"17:00","20:00","Weekly farmers market"),
+  ...mk("2723 Woodburn Ave - Manor Vintage","2723 Woodburn Ave","Cincinnati","Hamilton","Southwest",39.129,-84.478,rdates(M0,M1,[3,4]),"13:00","19:00","See staff at counter"),
+  ...mk("1100 Central Ave - Triple Moon Coffee","1100 Central Ave","Middletown","Warren","Southwest",39.515,-84.355,rdates(M0,M1,[5,6]),"11:00","15:00"),
+  ...mk("Corner of Page and S First St","Corner of Page and S First St","Trenton","Butler","Southwest",39.481,-84.47,["2026-05-16","2026-05-17"],"09:00","13:00","Look for table in front yard"),
+  ...mk("4601 Eastgate Blvd - Eastgate Mall","4601 Eastgate Blvd","Cincinnati","Clermont","Southwest",39.1,-84.319,["2026-05-16","2026-05-17"],"10:00","17:00","Food truck gathering in parking lot"),
+  ...mk("906 Clough Pike - Union Twp Veterans Park","906 Clough Pike","Cincinnati","Clermont","Southwest",39.083,-84.279,rdates(M0,M1,[3]),"16:00","18:15","Near the main gazebo"),
+  ...mk("Corner of S Fifth and Willow St","Corner of S Fifth and Willow St","Williamsburg","Clermont","Southwest",39.053,-84.05,["2026-06-20"],"12:00","18:00","Large parking lot, Chill-Out sign"),
+  ...mk("150 E Main St - Williamsburg Farmers Market","150 E Main Street","Williamsburg","Clermont","Southwest",39.054,-84.049,["2026-06-17"],"16:00","19:00"),
+  ...mk("3734 OH-133 - Tate Automotive","3734 OH-133","Williamsburg","Clermont","Southwest",39.04,-84.02,["2026-06-06"],"12:00","18:00"),
+  ...mk("3102 South Bantam Road","3102 South Bantam Road","Bethel","Clermont","Southwest",38.963,-84.09,["2026-06-13"],"12:00","18:00"),
+  ...mk("680 W Plane St - Bethel Community Pet Hospital","680 W Plane Street","Bethel","Clermont","Southwest",38.964,-84.079,["2026-06-27"],"11:00","17:00"),
+  ...mk("305 W Plane St - Ben Franklin 5-10","305 W Plane Street","Bethel","Clermont","Southwest",38.964,-84.076,["2026-05-21","2026-05-30"],"12:00","18:00"),
+  ...mk("721 N. Market St - Feed Mill Restaurant","721 N. Market St","Felicity","Clermont","Southwest",38.841,-84.101,["2026-05-23"],"12:00","18:00"),
+  ...mk("E. North Street - Katherine Hanlon Park","E. North Street","Georgetown","Brown","Southwest",38.867,-83.907,rdates(M0,M1,[6]),"10:00","13:45","By the path to the back baseball fields"),
+  ...mk("1215 Silcott Rd - Drive-thru Signing","1215 Silcott Rd","Seaman","Adams","Southwest",38.928,-83.564,["2026-05-16"],"14:00","19:00","Drive-thru at Storage Units off Rt 32"),
+];
+// Load any user-submitted events from localStorage
+const CUSTOM=loadCustomEvents();
+
+const seen=new Set();
+const EVENTS=[...RAW,...CUSTOM].filter(e=>{const k=`${e.title}|${e.date}|${e.time}`;if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+const REGIONS=["All Regions",...[...new Set(EVENTS.map(e=>e.region))].sort()];
+const COUNTIES=["All Counties",...[...new Set(EVENTS.map(e=>e.county))].sort()];
+const CITIES=["All Cities",...[...new Set(EVENTS.map(e=>e.city))].sort()];
+
+// -- State ---------------------------------------------------------------------
+let state={view:"list",search:"",week:"all",region:"All Regions",county:"All Counties",city:"All Cities",dateFrom:"",dateTo:"",timeFrom:"",timeTo:"",days:[],modal:null,modalStep:1,modalName:"",modalEmail:"",modalErr:"",calYear:2026,calMonth:4};
+let canvasMap={panX:0,panY:0};
+
+function filtered(){
+  return EVENTS.filter(ev=>{
+    const d=daysUntil(ev.date),q=state.search.toLowerCase();
+    const matchSearch=!q||ev.city.toLowerCase().includes(q)||ev.title.toLowerCase().includes(q)||ev.county.toLowerCase().includes(q)||ev.addr.toLowerCase().includes(q);
+    const matchWeek=state.week==="all"||(d>=state.week*7&&d<(state.week+1)*7);
+    const matchRegion=state.region==="All Regions"||ev.region===state.region;
+    const matchCounty=state.county==="All Counties"||ev.county===state.county;
+    const matchCity=state.city==="All Cities"||ev.city===state.city;
+    const matchRadius=!state.radiusActive||!state.radiusLat||!ev.lat||haversine(state.radiusLat,state.radiusLng,ev.lat,ev.lng)<=state.radiusMiles;
+    const matchDateFrom=!state.dateFrom||ev.date>=state.dateFrom;
+    const matchDateTo=!state.dateTo||ev.date<=state.dateTo;
+    const matchTimeFrom=!state.timeFrom||ev.time>=state.timeFrom;
+    const matchTimeTo=!state.timeTo||ev.time<=state.timeTo;
+    const matchDay=!state.days.length||state.days.includes(new Date(ev.date+"T12:00:00").getDay());
+    return matchSearch&&matchWeek&&matchRegion&&matchCounty&&matchCity&&matchRadius&&matchDateFrom&&matchDateTo&&matchTimeFrom&&matchTimeTo&&matchDay;
+  });
+}
+
+function render(){
+  document.getElementById("app").innerHTML=fullHtml();
+  bindEvents();
+  if(state.view==="map"){
+    // Defer map init until after browser has fully painted the new DOM
+    requestAnimationFrame(()=>requestAnimationFrame(()=>initMap()));
+  }
+}
+function hasFilters(){return state.search||state.week!=="all"||state.region!=="All Regions"||state.county!=="All Counties"||state.city!=="All Cities"||state.radiusActive||state.dateFrom||state.dateTo||state.timeFrom||state.timeTo||state.days.length;}
+function clearFilters(){state.search="";state.week="all";state.region="All Regions";state.county="All Counties";state.city="All Cities";state.radiusActive=false;state.radiusLat=null;state.radiusLng=null;state.dateFrom="";state.dateTo="";state.timeFrom="";state.timeTo="";state.days=[];render();}
+function gone(){return Object.keys(rsvps).length;}
+
+// -- Urgency -------------------------------------------------------------------
+function urg(ev){
+  const d=daysUntil(ev.date);
+  const col=d<=3?"#dc2626":d<=10?"#ea580c":"#2563eb";
+  const bg=d<=3?"#fef2f2":d<=10?"#fff7ed":"#eff6ff";
+  const lbl=d===0?"Today!":d===1?"Tomorrow!":d<=3?`In ${d} days`:d<=10?"This week":fmtShort(ev.date);
+  return{col,bg,lbl};
+}
+
+// -- Render --------------------------------------------------------------------
+
+function escHtml(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function timelineHtml(){
+  const weeks=Array.from({length:6},(_,i)=>{
+    const s=iso(addDays(TODAY,i*7)),e=iso(addDays(TODAY,Math.min((i+1)*7-1,45)));
+    const count=EVENTS.filter(ev=>{const d=daysUntil(ev.date);return d>=i*7&&d<(i+1)*7;}).length;
+    return`<button class="week-btn${state.week===i?" active":""}" data-week="${i}"><div class="wl">${i===0?"This week":"Week "+(i+1)}</div><div class="wd">${fmtMed(s)}-${fmtMed(e)}</div><div class="wn">${count}</div><div class="ws">events</div></button>`;
+  });
+  const ticks=EVENTS.map(ev=>{const d=daysUntil(ev.date);return d>=0&&d<=46?`<div class="tl-tick" style="left:${(d/46)*100}%"></div>`:""}).join("");
+  return`<div class="timeline"><div class="timeline-label">6-week campaign timeline - click to filter</div><div class="week-grid">${weeks.join("")}</div><div class="tl-bar">${ticks}</div><div class="tl-note">${EVENTS.length} signing opportunities statewide - May 16 to Jun 30</div></div>`;
+}
+
+function listHtml(evs){
+  if(!evs.length)return`<div class="empty"><div class="icon">&#128269;</div><p>No events match your filters.</p><button id="clear-btn2">Clear all filters</button></div>`;
+  return`<div class="cards">${evs.map(ev=>cardHtml(ev)).join("")}</div>`;
+}
+
+function cardHtml(ev){
+  const u=urg(ev),r=rsvps[ev.id];
+  return`<div class="card${r?" going":""}" data-id="${ev.id}">
+    ${r?`<div class="going-tag">v GOING</div>`:""}
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:7px">
+      <span class="urgency" style="background:${u.bg};color:${u.col}">${u.lbl}</span>
+      <span class="region">${ev.region}</span>
+    </div>
+    <h3>${escHtml(ev.title)}</h3>
+    <div class="sub">${escHtml(ev.city)} - ${escHtml(ev.county)} County</div>
+    <div class="meta"><span>${fmtShort(ev.date)}</span><span>${fmtTime(ev.time)}-${fmtTime(ev.end)}</span></div>
+    <button class="rsvp-btn${r?" going":""}" data-id="${ev.id}">${r?"v Going - view calendar options":"I'll be there - add to calendar"}</button>
+  </div>`;
+}
+
+function calHtml(evs){
+  const yr=state.calYear,mo=state.calMonth;
+  const first=new Date(yr,mo,1).getDay(),total=new Date(yr,mo+1,0).getDate();
+  const monthName=new Date(yr,mo,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
+  let cells="";
+  for(let i=0;i<first;i++)cells+=`<div class="cal-cell empty"></div>`;
+  for(let d=1;d<=total;d++){
+    const dateStr=`${yr}-${String(mo+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const dayEvs=evs.filter(e=>e.date===dateStr);
+    const isT=dateStr===iso(TODAY);
+    let inner=`<div class="cal-day${isT?" today":""}">${d}</div>`;
+    dayEvs.slice(0,3).forEach(e=>{inner+=`<div class="cal-ev${rsvps[e.id]?" going":""}" data-id="${e.id}">${escHtml(e.city)}</div>`;});
+    if(dayEvs.length>3)inner+=`<div class="cal-more">+${dayEvs.length-3}</div>`;
+    cells+=`<div class="cal-cell${dayEvs.length>0?" has-events":""}">${inner}</div>`;
+  }
+  return`<div class="cal-view">
+    <div class="cal-nav">
+      <button id="cal-prev">Prev</button>
+      <h3>${monthName}</h3>
+      <button id="cal-next">Next</button>
+    </div>
+    <div class="cal-days-hdr">${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div>${d}</div>`).join("")}</div>
+    <div class="cal-grid">${cells}</div>
+  </div>`;
+}
+
+function modalHtml(){
+  const ev=state.modal,u=urg(ev),d=daysUntil(ev.date);
+  const urgLabel=d===0?"Today!":d===1?"Tomorrow!":"In "+d+" days";
+  if(state.modalStep===2)return`<div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <button class="close" id="modal-close">x</button>
+        <div class="eyebrow">Ohio Petition Drive 2026</div>
+        <h2>${escHtml(ev.title)}</h2>
+        <div class="sub">${escHtml(ev.city)}, ${escHtml(ev.county)} County</div>
+        <div class="tags"><span class="tag">${fmtLong(ev.date)}</span><span class="tag">${fmtTime(ev.time)}-${fmtTime(ev.end)}</span><span class="tag urgent" style="background:${u.col}">${urgLabel}</span></div>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center;margin-bottom:1.25rem">
+          <div class="success-icon">&#10003;</div>
+          <h3 style="font-size:19px;font-weight:700;margin-bottom:4px">You're in!</h3>
+          <p style="font-size:14px;color:#475569">Add to your calendar so you don't miss it.</p>
+        </div>
+        <div class="cal-btns">
+          <button class="cal-btn" id="dl-ics">Download .ics (Apple / Outlook)</button>
+          <a class="cal-btn" href="${gcalUrl(ev)}" target="_blank">Open Google Calendar</a>
+        </div>
+        <div class="info-box">
+          <div class="il">Where to go</div>
+          <div class="iv">${escHtml(ev.addr)}, ${escHtml(ev.city)}, OH</div>
+          <a href="https://maps.google.com/?q=${encodeURIComponent(ev.addr+", "+ev.city+", OH")}" target="_blank">Open in Google Maps</a>
+        </div>
+        <button class="done-btn" id="modal-close2">Done - see all events</button>
+      </div>
+    </div>
+  </div>`;
+  return`<div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="modal-head">
+        <button class="close" id="modal-close">x</button>
+        <div class="eyebrow">Ohio Petition Drive 2026</div>
+        <h2>${escHtml(ev.title)}</h2>
+        <div class="sub">${escHtml(ev.city)}, ${escHtml(ev.county)} County</div>
+        <div class="tags"><span class="tag">${fmtLong(ev.date)}</span><span class="tag">${fmtTime(ev.time)}-${fmtTime(ev.end)}</span><span class="tag urgent" style="background:${u.col}">${urgLabel}</span></div>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <div class="il">Location</div>
+          <div class="iv">${escHtml(ev.addr)}, ${escHtml(ev.city)}, OH</div>
+          ${ev.note?`<div class="note">${escHtml(ev.note)}</div>`:""}
+          <a href="https://maps.google.com/?q=${encodeURIComponent(ev.addr+", "+ev.city+", OH")}" target="_blank">Open in Google Maps</a>
+        </div>
+        <div class="field"><label>Your name *</label><input id="m-name" type="text" placeholder="First and last name" value="${escHtml(state.modalName)}"/></div>
+        <div class="field"><label>Email * <span>(for your calendar invite)</span></label><input id="m-email" type="email" placeholder="you@example.com" value="${escHtml(state.modalEmail)}"/></div>
+        ${state.modalErr?`<div class="err">! ${escHtml(state.modalErr)}</div>`:""}
+        <div class="modal-btns">
+          <button class="cancel" id="modal-close">Cancel</button>
+          <button class="confirm" id="modal-submit">I'll be there - add to calendar</button>
+        </div>
+        <p class="spam-note">No spam. Reminder notifications only.</p>
+      </div>
+    </div>
+  </div>`;
+}
+
+// -- Radius search -------------------------------------------------------------
+// Haversine distance in miles between two lat/lng points
+function haversine(lat1,lng1,lat2,lng2){
+  const R=3958.8,dLat=(lat2-lat1)*Math.PI/180,dLng=(lng2-lng1)*Math.PI/180;
+  const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function geocodeAddress(addr){
+  const q=addr.trim().toLowerCase().replace(/,.*$/,"").trim().replace(/\s+/g," ");
+  // 1. Exact city match against event data
+  const cityMatch=EVENTS.find(e=>e.city.toLowerCase()===q);
+  if(cityMatch)return{lat:cityMatch.lat,lng:cityMatch.lng};
+  // 2. County match
+  const countyMatch=EVENTS.find(e=>e.county.toLowerCase()===q||e.county.toLowerCase()===q.replace(/ county$/,""));
+  if(countyMatch)return{lat:countyMatch.lat,lng:countyMatch.lng};
+  // 3. Partial city match
+  const partialMatch=EVENTS.find(e=>e.city.toLowerCase().includes(q)||q.includes(e.city.toLowerCase()));
+  if(partialMatch)return{lat:partialMatch.lat,lng:partialMatch.lng};
+  // 4. Built-in Ohio zip/city coordinate table
+  const OHIO={
+    "43001":[40.10,-82.51],"43002":[40.10,-83.13],"43003":[40.43,-82.98],"43004":[40.04,-82.85],
+    "43005":[40.37,-82.22],"43006":[40.53,-82.08],"43007":[40.27,-83.43],"43008":[39.97,-82.74],
+    "43009":[40.13,-83.62],"43010":[39.97,-83.77],"43011":[40.40,-82.70],"43013":[40.30,-82.69],
+    "43014":[40.53,-82.30],"43015":[40.28,-83.07],"43016":[40.10,-83.10],"43017":[40.10,-83.08],
+    "43018":[39.97,-82.76],"43019":[40.57,-82.70],"43021":[40.33,-82.87],"43022":[40.40,-82.53],
+    "43023":[40.00,-82.52],"43025":[39.93,-82.52],"43026":[39.97,-83.13],"43027":[40.27,-82.57],
+    "43028":[40.45,-82.22],"43029":[40.10,-83.55],"43030":[39.87,-82.43],"43031":[40.15,-82.68],
+    "43032":[40.37,-82.85],"43033":[39.97,-82.62],"43035":[40.17,-82.99],"43036":[40.27,-83.38],
+    "43037":[40.22,-82.32],"43040":[40.23,-83.35],"43041":[40.23,-83.37],"43044":[39.97,-83.58],
+    "43045":[40.17,-83.43],"43046":[39.83,-82.57],"43047":[40.12,-83.65],"43048":[40.33,-83.25],
+    "43050":[40.39,-82.48],"43054":[40.08,-82.85],"43055":[40.07,-82.40],"43056":[40.03,-82.37],
+    "43058":[40.08,-82.40],"43060":[40.20,-83.63],"43061":[40.33,-83.13],"43062":[39.93,-82.68],
+    "43064":[40.08,-83.23],"43065":[40.18,-83.08],"43066":[40.47,-83.17],"43067":[40.28,-83.47],
+    "43068":[39.97,-82.87],"43069":[39.97,-83.05],"43071":[40.20,-82.22],"43072":[40.15,-83.72],
+    "43073":[39.93,-82.80],"43074":[40.24,-82.86],"43076":[39.87,-82.63],"43077":[40.22,-83.23],
+    "43078":[40.11,-83.75],"43080":[40.32,-82.43],"43081":[40.13,-82.93],"43082":[40.20,-82.93],
+    "43083":[40.02,-83.57],"43084":[40.12,-83.48],"43085":[40.08,-83.02],"43086":[40.08,-82.93],
+    "43101":[39.52,-82.73],"43102":[39.52,-82.60],"43103":[39.73,-82.88],"43105":[39.87,-82.68],
+    "43106":[39.55,-83.43],"43107":[39.65,-82.32],"43109":[39.93,-82.87],"43110":[39.87,-82.88],
+    "43111":[39.47,-82.10],"43112":[39.82,-82.78],"43113":[39.60,-82.95],"43115":[39.47,-83.22],
+    "43116":[39.77,-82.98],"43117":[39.83,-83.18],"43119":[39.93,-83.18],"43123":[39.87,-83.08],
+    "43125":[39.87,-82.87],"43126":[39.82,-83.12],"43127":[39.62,-82.72],"43128":[39.57,-83.55],
+    "43130":[39.72,-82.60],"43135":[39.45,-83.00],"43136":[39.80,-82.82],"43137":[39.78,-82.98],
+    "43138":[39.55,-82.48],"43140":[39.93,-83.37],"43142":[39.57,-83.65],"43143":[39.68,-83.45],
+    "43144":[39.55,-82.22],"43145":[39.47,-83.27],"43146":[39.78,-83.02],"43147":[39.90,-82.75],
+    "43148":[39.78,-82.52],"43149":[39.57,-82.72],"43150":[39.72,-82.67],"43151":[39.63,-83.33],
+    "43152":[39.43,-83.03],"43153":[39.72,-83.47],"43154":[39.67,-82.73],"43155":[39.68,-82.57],
+    "43156":[39.57,-82.60],"43157":[39.87,-82.72],"43158":[39.45,-82.38],"43160":[39.55,-83.37],
+    "43162":[40.00,-83.28],"43164":[39.47,-83.43],"43201":[39.97,-82.99],"43202":[40.02,-83.02],
+    "43203":[39.97,-82.97],"43204":[39.97,-83.07],"43205":[39.95,-82.97],"43206":[39.93,-82.98],
+    "43207":[39.90,-82.97],"43209":[39.95,-82.93],"43210":[40.00,-83.03],"43211":[40.02,-82.98],
+    "43212":[40.00,-83.03],"43213":[39.97,-82.88],"43214":[40.05,-83.02],"43215":[39.96,-82.99],
+    "43216":[39.97,-82.99],"43217":[39.83,-82.97],"43218":[39.97,-82.99],"43219":[40.03,-82.93],
+    "43220":[40.03,-83.07],"43221":[40.00,-83.08],"43222":[39.97,-83.03],"43223":[39.93,-83.03],
+    "43224":[40.05,-82.97],"43227":[39.95,-82.88],"43228":[39.95,-83.12],"43229":[40.08,-82.98],
+    "43230":[40.03,-82.87],"43231":[40.07,-82.93],"43232":[39.90,-82.87],"43235":[40.10,-83.05],
+    "43240":[40.12,-82.98],"43302":[40.60,-82.82],"43306":[40.55,-83.12],"43307":[40.60,-83.13],
+    "43310":[40.50,-83.62],"43311":[40.36,-83.76],"43314":[40.77,-82.97],"43315":[40.52,-82.73],
+    "43316":[41.02,-83.37],"43317":[40.60,-82.72],"43318":[40.38,-84.00],"43319":[40.45,-83.52],
+    "43320":[40.63,-82.90],"43321":[40.55,-82.73],"43322":[40.48,-82.98],"43323":[40.82,-83.22],
+    "43324":[40.47,-83.67],"43325":[40.68,-82.95],"43326":[40.53,-83.77],"43330":[40.75,-83.22],
+    "43331":[40.55,-83.87],"43332":[40.53,-83.28],"43333":[40.48,-83.78],"43334":[40.42,-82.72],
+    "43335":[40.73,-82.87],"43336":[40.38,-83.48],"43337":[40.65,-83.38],"43338":[40.62,-82.78],
+    "43340":[40.68,-83.05],"43341":[40.52,-83.10],"43342":[40.47,-83.18],"43343":[40.35,-83.90],
+    "43344":[40.42,-83.25],"43345":[40.47,-83.38],"43346":[40.50,-83.52],"43347":[40.37,-83.68],
+    "43348":[40.47,-83.90],"43349":[40.68,-82.92],"43350":[40.42,-82.58],"43351":[40.83,-83.32],
+    "43356":[40.43,-82.98],"43357":[40.28,-83.62],"43358":[40.37,-83.55],"43359":[40.80,-83.43],
+    "43360":[40.28,-83.55],"43402":[41.37,-83.65],"43403":[41.38,-83.63],"43406":[41.42,-83.40],
+    "43407":[41.35,-83.23],"43408":[41.55,-83.32],"43410":[41.42,-82.97],"43412":[41.60,-83.28],
+    "43413":[41.23,-83.65],"43414":[41.28,-83.63],"43416":[41.52,-83.15],"43420":[41.33,-83.12],
+    "43430":[41.52,-83.37],"43431":[41.42,-83.13],"43432":[41.58,-83.37],"43433":[41.53,-82.83],
+    "43434":[41.68,-83.47],"43435":[41.33,-83.32],"43436":[41.53,-82.73],"43437":[41.30,-83.57],
+    "43438":[41.52,-82.72],"43439":[41.50,-82.97],"43440":[41.52,-82.78],"43441":[41.38,-83.22],
+    "43442":[41.43,-83.13],"43443":[41.43,-83.53],"43445":[41.60,-83.38],"43446":[41.67,-82.82],
+    "43447":[41.55,-83.43],"43449":[41.43,-83.32],"43450":[41.38,-83.50],"43451":[41.27,-83.83],
+    "43452":[41.52,-82.93],"43456":[41.65,-82.82],"43457":[41.32,-83.45],"43458":[41.55,-83.22],
+    "43460":[41.58,-83.53],"43462":[41.25,-83.73],"43463":[41.53,-83.55],"43464":[41.43,-82.88],
+    "43465":[41.55,-83.60],"43466":[41.32,-83.57],"43467":[41.23,-83.52],"43468":[41.58,-83.45],
+    "43469":[41.45,-83.37],"43501":[41.68,-84.47],"43502":[41.52,-84.30],"43504":[41.68,-83.73],
+    "43505":[41.53,-84.63],"43506":[41.60,-84.55],"43511":[41.32,-83.82],"43512":[41.28,-84.35],
+    "43515":[41.55,-84.12],"43516":[41.23,-83.92],"43517":[41.60,-84.70],"43518":[41.73,-84.68],
+    "43519":[41.43,-84.22],"43520":[41.55,-84.77],"43521":[41.72,-84.05],"43522":[41.27,-83.92],
+    "43523":[41.22,-84.00],"43524":[41.28,-83.97],"43525":[41.43,-83.65],"43526":[41.55,-84.65],
+    "43527":[41.20,-84.10],"43528":[41.58,-83.70],"43529":[41.30,-83.77],"43530":[41.37,-84.08],
+    "43531":[41.75,-84.38],"43532":[41.33,-83.98],"43533":[41.69,-84.07],"43534":[41.35,-83.92],
+    "43535":[41.38,-84.00],"43536":[41.42,-84.63],"43537":[41.57,-83.67],"43540":[41.68,-83.82],
+    "43541":[41.28,-83.82],"43542":[41.58,-83.78],"43543":[41.70,-84.53],"43545":[41.32,-84.02],
+    "43547":[41.53,-83.88],"43548":[41.22,-84.10],"43549":[41.53,-84.42],"43550":[41.65,-84.38],
+    "43551":[41.48,-83.52],"43552":[41.48,-83.57],"43553":[41.70,-84.45],"43554":[41.75,-84.55],
+    "43555":[41.37,-84.32],"43556":[41.50,-84.55],"43557":[41.50,-84.40],"43558":[41.60,-83.82],
+    "43560":[41.62,-83.73],"43565":[41.37,-83.75],"43566":[41.35,-83.72],"43567":[41.52,-84.03],
+    "43569":[41.35,-83.62],"43570":[41.55,-84.23],"43571":[41.48,-83.73],"43601":[41.65,-83.55],
+    "43604":[41.65,-83.55],"43605":[41.65,-83.50],"43606":[41.67,-83.60],"43607":[41.65,-83.60],
+    "43608":[41.68,-83.53],"43609":[41.63,-83.57],"43610":[41.68,-83.55],"43611":[41.70,-83.48],
+    "43612":[41.72,-83.57],"43613":[41.70,-83.60],"43614":[41.60,-83.60],"43615":[41.67,-83.65],
+    "43616":[41.62,-83.48],"43617":[41.68,-83.68],"43619":[41.60,-83.50],"43620":[41.65,-83.55],
+    "43623":[41.68,-83.63],"43701":[39.94,-82.01],"43711":[39.68,-81.62],"43713":[40.03,-81.22],
+    "43716":[39.95,-81.13],"43717":[39.57,-81.53],"43718":[40.07,-81.07],"43719":[40.07,-81.17],
+    "43720":[39.82,-81.73],"43721":[39.95,-82.10],"43722":[39.72,-81.50],"43723":[39.92,-81.52],
+    "43724":[39.62,-81.42],"43725":[40.03,-81.57],"43727":[39.87,-81.90],"43728":[39.48,-81.77],
+    "43730":[39.53,-82.30],"43731":[39.62,-82.18],"43732":[39.72,-81.87],"43733":[39.85,-81.53],
+    "43734":[39.83,-81.83],"43735":[39.87,-82.07],"43736":[40.08,-81.28],"43738":[39.87,-82.12],
+    "43739":[39.92,-82.22],"43740":[40.00,-82.18],"43746":[39.87,-81.97],"43747":[39.77,-81.28],
+    "43748":[39.67,-82.37],"43749":[40.07,-81.40],"43750":[39.97,-81.43],"43755":[40.13,-81.57],
+    "43756":[39.73,-81.88],"43757":[39.75,-81.38],"43758":[39.78,-81.98],"43759":[40.07,-81.08],
+    "43760":[39.92,-82.15],"43761":[39.72,-82.05],"43762":[39.97,-81.78],"43764":[39.55,-82.22],
+    "43766":[39.52,-82.38],"43767":[39.98,-81.82],"43768":[39.95,-81.33],"43771":[39.92,-82.07],
+    "43772":[39.65,-81.57],"43773":[39.87,-81.22],"43777":[39.78,-82.03],"43778":[40.00,-81.30],
+    "43779":[39.92,-81.37],"43780":[39.82,-81.47],"43782":[39.62,-82.28],"43783":[39.77,-82.22],
+    "43786":[39.58,-81.25],"43787":[39.43,-81.73],"43788":[39.83,-81.38],"43793":[39.63,-81.23],
+    "43802":[40.10,-81.98],"43804":[40.40,-81.72],"43805":[40.35,-81.78],"43811":[40.27,-82.00],
+    "43812":[40.28,-81.88],"43821":[40.05,-82.05],"43822":[40.10,-82.23],"43824":[40.32,-81.63],
+    "43830":[40.15,-82.02],"43832":[40.28,-81.55],"43836":[40.22,-81.85],"43837":[40.25,-81.45],
+    "43840":[40.55,-81.52],"43842":[40.10,-82.10],"43843":[40.35,-82.12],"43844":[40.45,-81.95],
+    "43845":[40.38,-81.88],"43901":[40.40,-80.72],"43902":[39.95,-80.87],"43903":[40.62,-80.90],
+    "43906":[40.00,-80.72],"43907":[40.07,-80.92],"43908":[40.52,-80.78],"43909":[40.08,-80.80],
+    "43910":[40.37,-80.72],"43912":[40.02,-80.73],"43913":[40.52,-80.67],"43914":[39.77,-80.87],
+    "43915":[39.53,-80.87],"43916":[39.97,-80.72],"43917":[40.42,-80.78],"43920":[40.62,-80.58],
+    "43925":[40.52,-80.70],"43926":[40.60,-80.58],"43927":[40.02,-80.97],"43928":[40.37,-80.82],
+    "43930":[40.55,-80.73],"43931":[39.58,-80.87],"43932":[40.48,-80.70],"43933":[39.90,-80.87],
+    "43934":[39.85,-80.85],"43935":[40.08,-80.75],"43938":[40.40,-80.65],"43939":[40.20,-80.75],
+    "43940":[40.27,-80.87],"43941":[40.08,-80.88],"43942":[39.85,-80.77],"43943":[40.38,-80.68],
+    "43944":[40.52,-80.62],"43945":[40.58,-80.63],"43946":[39.65,-80.87],"43947":[40.22,-80.87],
+    "43948":[40.47,-80.68],"43950":[40.18,-80.82],"43951":[40.18,-80.88],"43952":[40.37,-80.63],
+    "43953":[40.43,-80.63],"43961":[40.55,-80.57],"43963":[40.28,-80.72],"43964":[40.42,-80.75],
+    "43967":[40.02,-80.77],"43968":[40.58,-80.60],"44001":[41.37,-82.32],"44003":[41.65,-80.55],
+    "44004":[41.90,-80.80],"44010":[41.72,-80.88],"44011":[41.45,-82.02],"44012":[41.48,-82.02],
+    "44017":[41.37,-81.85],"44021":[41.48,-81.18],"44022":[41.47,-81.37],"44023":[41.42,-81.38],
+    "44024":[41.60,-81.25],"44026":[41.55,-81.33],"44028":[41.38,-82.03],"44030":[41.88,-81.28],
+    "44032":[41.75,-80.97],"44033":[41.47,-81.00],"44035":[41.37,-82.10],"44036":[41.37,-82.10],
+    "44039":[41.38,-82.02],"44040":[41.52,-81.40],"44041":[41.75,-81.05],"44044":[41.32,-82.02],
+    "44045":[41.72,-81.28],"44046":[41.58,-81.08],"44047":[41.80,-80.73],"44048":[41.82,-80.90],
+    "44049":[41.27,-82.18],"44050":[41.28,-82.02],"44052":[41.45,-82.18],"44053":[41.47,-82.20],
+    "44054":[41.48,-82.10],"44055":[41.45,-82.15],"44056":[41.30,-81.57],"44057":[41.78,-81.07],
+    "44060":[41.67,-81.35],"44062":[41.55,-81.08],"44064":[41.57,-81.17],"44065":[41.47,-81.27],
+    "44067":[41.32,-81.53],"44068":[41.92,-80.67],"44070":[41.42,-81.92],"44072":[41.52,-81.37],
+    "44073":[41.53,-81.40],"44074":[41.28,-82.22],"44076":[41.53,-81.05],"44077":[41.72,-81.27],
+    "44080":[41.52,-81.20],"44081":[41.75,-81.18],"44082":[41.88,-80.57],"44084":[41.72,-80.88],
+    "44085":[41.77,-80.78],"44086":[41.67,-81.07],"44087":[41.32,-81.43],"44088":[41.82,-80.65],
+    "44089":[41.38,-82.32],"44090":[41.28,-82.13],"44092":[41.62,-81.47],"44093":[41.83,-80.77],
+    "44094":[41.63,-81.40],"44095":[41.67,-81.47],"44099":[41.55,-81.00],"44101":[41.48,-81.68],
+    "44102":[41.48,-81.75],"44103":[41.50,-81.67],"44104":[41.47,-81.63],"44105":[41.45,-81.68],
+    "44106":[41.50,-81.60],"44107":[41.48,-81.80],"44108":[41.52,-81.63],"44109":[41.45,-81.72],
+    "44110":[41.55,-81.57],"44111":[41.47,-81.80],"44112":[41.52,-81.60],"44113":[41.48,-81.70],
+    "44114":[41.50,-81.68],"44115":[41.48,-81.68],"44116":[41.47,-81.82],"44117":[41.55,-81.53],
+    "44118":[41.50,-81.57],"44119":[41.57,-81.53],"44120":[41.47,-81.58],"44121":[41.52,-81.52],
+    "44122":[41.47,-81.53],"44123":[41.60,-81.52],"44124":[41.52,-81.48],"44125":[41.42,-81.67],
+    "44126":[41.43,-81.82],"44127":[41.47,-81.65],"44128":[41.45,-81.55],"44129":[41.43,-81.77],
+    "44130":[41.40,-81.80],"44131":[41.38,-81.67],"44132":[41.60,-81.47],"44133":[41.38,-81.73],
+    "44134":[41.38,-81.73],"44135":[41.43,-81.82],"44136":[41.37,-81.82],"44137":[41.43,-81.60],
+    "44138":[41.38,-81.87],"44139":[41.38,-81.47],"44140":[41.48,-81.87],"44141":[41.32,-81.62],
+    "44142":[41.43,-81.88],"44143":[41.55,-81.47],"44144":[41.43,-81.78],"44145":[41.45,-81.90],
+    "44146":[41.38,-81.52],"44147":[41.33,-81.68],"44149":[41.37,-81.88],"44202":[41.32,-81.35],
+    "44203":[41.02,-81.57],"44212":[41.22,-81.88],"44214":[40.98,-81.98],"44215":[41.17,-81.97],
+    "44216":[40.95,-81.60],"44217":[41.03,-81.97],"44221":[41.13,-81.48],"44222":[41.15,-81.48],
+    "44223":[41.13,-81.50],"44224":[41.18,-81.52],"44230":[40.97,-81.75],"44231":[41.33,-81.22],
+    "44232":[41.02,-81.52],"44233":[41.27,-81.72],"44234":[41.30,-81.15],"44235":[41.13,-82.05],
+    "44236":[41.23,-81.32],"44237":[41.08,-81.62],"44240":[41.15,-81.37],"44241":[41.22,-81.37],
+    "44242":[41.17,-81.37],"44243":[41.13,-81.35],"44250":[41.10,-81.42],"44251":[41.22,-81.93],
+    "44253":[41.23,-81.95],"44254":[41.20,-81.95],"44255":[41.27,-81.27],"44256":[41.12,-81.87],
+    "44260":[41.12,-81.42],"44262":[41.13,-81.43],"44264":[41.23,-81.45],"44265":[41.08,-81.45],
+    "44266":[41.15,-81.24],"44270":[40.97,-81.87],"44272":[41.13,-81.28],"44273":[41.18,-81.88],
+    "44274":[41.17,-81.78],"44275":[41.15,-81.93],"44276":[40.98,-81.83],"44278":[41.12,-81.45],
+    "44280":[41.22,-81.73],"44281":[41.12,-81.87],"44285":[41.25,-81.17],"44286":[41.25,-81.67],
+    "44287":[40.88,-82.13],"44288":[41.27,-81.22],"44301":[41.08,-81.52],"44302":[41.08,-81.53],
+    "44303":[41.10,-81.55],"44304":[41.07,-81.52],"44305":[41.07,-81.48],"44306":[41.05,-81.52],
+    "44307":[41.07,-81.55],"44308":[41.08,-81.52],"44310":[41.12,-81.52],"44311":[41.07,-81.52],
+    "44312":[41.03,-81.47],"44313":[41.10,-81.58],"44314":[41.05,-81.57],"44319":[41.00,-81.55],
+    "44320":[41.08,-81.58],"44321":[41.08,-81.62],"44325":[41.08,-81.52],"44326":[41.08,-81.52],
+    "44328":[41.08,-81.52],"44333":[41.13,-81.62],"44401":[41.03,-80.87],"44402":[41.40,-80.87],
+    "44403":[41.27,-80.75],"44404":[41.27,-80.63],"44405":[41.07,-80.77],"44406":[41.03,-80.93],
+    "44408":[40.98,-80.83],"44410":[41.37,-80.55],"44411":[41.13,-81.07],"44412":[41.10,-81.12],
+    "44413":[40.97,-80.73],"44415":[40.87,-80.57],"44416":[41.07,-80.98],"44417":[41.42,-80.70],
+    "44418":[41.27,-80.67],"44420":[41.25,-80.78],"44422":[40.95,-80.87],"44423":[40.90,-80.73],
+    "44424":[41.27,-80.58],"44425":[41.22,-80.72],"44427":[40.88,-80.97],"44428":[41.38,-80.65],
+    "44429":[41.13,-81.00],"44430":[41.30,-80.90],"44431":[40.95,-80.67],"44432":[40.90,-80.82],
+    "44436":[41.07,-80.70],"44437":[41.23,-80.72],"44438":[41.33,-80.53],"44439":[41.38,-80.95],
+    "44440":[41.17,-80.75],"44441":[41.00,-80.65],"44442":[41.10,-80.63],"44443":[41.37,-80.73],
+    "44444":[41.20,-80.97],"44445":[40.88,-80.67],"44446":[41.22,-80.82],"44449":[41.05,-81.15],
+    "44450":[41.48,-80.87],"44451":[41.13,-80.93],"44452":[41.03,-80.67],"44453":[41.23,-80.63],
+    "44454":[40.97,-80.57],"44455":[40.88,-80.57],"44460":[40.90,-80.58],"44470":[41.25,-80.98],
+    "44471":[41.07,-80.58],"44473":[41.33,-80.70],"44481":[41.23,-80.82],"44482":[41.25,-80.83],
+    "44483":[41.23,-80.78],"44484":[41.23,-80.77],"44485":[41.27,-80.82],"44486":[41.27,-80.82],
+    "44490":[40.98,-80.68],"44491":[41.42,-80.83],"44492":[40.88,-80.65],"44493":[40.93,-80.70],
+    "44501":[41.10,-80.65],"44502":[41.08,-80.65],"44503":[41.10,-80.65],"44504":[41.12,-80.67],
+    "44505":[41.12,-80.62],"44506":[41.08,-80.62],"44507":[41.07,-80.67],"44509":[41.12,-80.70],
+    "44510":[41.12,-80.67],"44511":[41.07,-80.72],"44512":[41.03,-80.67],"44514":[41.03,-80.62],
+    "44515":[41.10,-80.75],"44601":[40.92,-81.10],"44606":[40.65,-81.92],"44607":[40.55,-81.07],
+    "44608":[40.73,-81.57],"44609":[40.93,-80.97],"44610":[40.53,-81.93],"44611":[40.62,-82.05],
+    "44612":[40.68,-81.37],"44613":[40.80,-81.67],"44614":[40.87,-81.52],"44615":[40.53,-81.17],
+    "44617":[40.52,-81.72],"44618":[40.77,-81.87],"44619":[40.93,-80.87],"44620":[40.52,-81.22],
+    "44621":[40.40,-81.37],"44622":[40.57,-81.47],"44624":[40.57,-81.63],"44625":[40.85,-80.97],
+    "44626":[40.67,-81.42],"44627":[40.60,-81.82],"44628":[40.55,-82.08],"44629":[40.38,-81.42],
+    "44630":[40.93,-81.42],"44632":[40.97,-81.33],"44633":[40.55,-81.80],"44634":[40.75,-81.00],
+    "44636":[40.83,-81.87],"44637":[40.45,-82.05],"44638":[40.62,-82.12],"44639":[40.42,-81.25],
+    "44640":[40.93,-81.28],"44641":[40.88,-81.33],"44643":[40.55,-81.32],"44644":[40.67,-81.18],
+    "44645":[40.88,-81.62],"44646":[40.78,-81.52],"44647":[40.80,-81.52],"44648":[40.80,-81.50],
+    "44651":[40.70,-80.97],"44652":[40.95,-81.48],"44653":[40.40,-81.50],"44654":[40.62,-81.92],
+    "44656":[40.55,-81.27],"44657":[40.87,-81.00],"44659":[40.67,-81.72],"44660":[40.65,-81.70],
+    "44661":[40.58,-82.07],"44662":[40.75,-81.48],"44663":[40.53,-81.38],"44665":[40.87,-80.87],
+    "44666":[40.83,-81.72],"44667":[40.78,-81.77],"44669":[40.72,-81.17],"44670":[40.80,-81.22],
+    "44671":[40.58,-81.40],"44672":[40.97,-80.73],"44675":[40.47,-81.22],"44676":[40.77,-82.08],
+    "44677":[40.83,-81.92],"44678":[40.50,-81.30],"44679":[40.40,-81.25],"44680":[40.42,-81.35],
+    "44681":[40.47,-81.52],"44682":[40.43,-81.43],"44683":[40.38,-81.23],"44685":[40.98,-81.42],
+    "44687":[40.55,-81.67],"44688":[40.62,-80.97],"44689":[40.73,-81.73],"44690":[40.58,-81.73],
+    "44691":[40.83,-82.00],"44693":[40.35,-81.43],"44695":[40.45,-81.22],"44697":[40.55,-81.50],
+    "44699":[40.38,-81.40],"44701":[40.80,-81.38],"44702":[40.80,-81.37],"44703":[40.80,-81.37],
+    "44704":[40.80,-81.35],"44705":[40.82,-81.35],"44706":[40.77,-81.40],"44707":[40.78,-81.33],
+    "44708":[40.80,-81.42],"44709":[40.82,-81.40],"44710":[40.78,-81.38],"44714":[40.82,-81.32],
+    "44718":[40.85,-81.45],"44720":[40.88,-81.40],"44721":[40.87,-81.32],"44730":[40.80,-81.22],
+    "44802":[41.03,-83.37],"44804":[41.07,-83.62],"44805":[40.87,-82.32],"44807":[41.00,-82.88],
+    "44809":[41.10,-83.43],"44811":[41.37,-82.88],"44813":[40.60,-82.60],"44814":[41.38,-82.63],
+    "44815":[41.22,-83.17],"44816":[41.42,-82.55],"44817":[41.22,-83.63],"44818":[40.98,-82.92],
+    "44820":[40.82,-82.72],"44822":[40.60,-82.30],"44824":[41.47,-82.48],"44825":[40.97,-83.07],
+    "44826":[41.35,-82.58],"44827":[40.82,-82.97],"44828":[41.13,-82.88],"44830":[41.08,-83.17],
+    "44833":[40.75,-82.80],"44836":[41.22,-83.13],"44837":[41.03,-82.70],"44838":[40.87,-82.22],
+    "44839":[41.40,-82.53],"44840":[40.77,-82.35],"44841":[41.00,-83.22],"44842":[40.67,-82.22],
+    "44843":[40.63,-82.50],"44844":[40.88,-83.27],"44845":[40.98,-83.22],"44846":[41.37,-82.62],
+    "44847":[41.23,-82.98],"44848":[40.92,-82.18],"44849":[40.78,-83.18],"44850":[40.98,-82.78],
+    "44851":[41.08,-82.68],"44853":[40.98,-83.32],"44854":[40.92,-82.95],"44855":[41.22,-82.58],
+    "44856":[40.88,-82.85],"44857":[41.25,-82.62],"44859":[40.80,-82.45],"44860":[40.88,-83.08],
+    "44861":[41.22,-83.13],"44862":[40.83,-82.48],"44864":[40.68,-82.38],"44865":[40.87,-82.63],
+    "44866":[40.90,-82.15],"44867":[40.85,-82.85],"44870":[41.45,-82.70],"44871":[41.47,-82.72],
+    "44874":[41.02,-82.55],"44875":[40.82,-82.83],"44878":[40.80,-82.58],"44880":[41.00,-82.30],
+    "44881":[40.90,-82.82],"44882":[40.90,-83.18],"44883":[41.12,-83.00],"44887":[40.92,-82.80],
+    "44888":[41.12,-82.47],"44889":[41.27,-82.38],"44890":[41.15,-82.67]
+  };
+  // Zip lookup
+  const zipKey=q.replace(/\s/g,"");
+  if(OHIO[zipKey])return{lat:OHIO[zipKey][0],lng:OHIO[zipKey][1]};
+  // Ohio major cities fallback
+  const CITIES={
+    "cleveland":[41.4993,-81.6944],"columbus":[39.9612,-82.9988],"cincinnati":[39.1031,-84.5120],
+    "toledo":[41.6639,-83.5552],"akron":[41.0814,-81.5190],"dayton":[39.7589,-84.1916],
+    "parma":[41.3845,-81.7229],"canton":[40.7989,-81.3784],"youngstown":[41.0998,-80.6495],
+    "lorain":[41.4523,-82.1824],"hamilton":[39.3995,-84.5613],"springfield":[39.9242,-83.8088],
+    "elyria":[41.3681,-82.1074],"lakewood":[41.4820,-81.7982],"cuyahoga falls":[41.1334,-81.4845],
+    "middletown":[39.5151,-84.3983],"newark":[40.0581,-82.4013],"mansfield":[40.7584,-82.5196],
+    "mentor":[41.6661,-81.3398],"beavercreek":[39.7337,-84.0633],"cleveland heights":[41.5200,-81.5568],
+    "kettering":[39.6895,-84.1688],"euclid":[41.5931,-81.5268],"warren":[41.2370,-80.8184],
+    "lima":[40.7426,-84.1052],"strongsville":[41.3145,-81.8357],"fairfield":[39.3459,-84.5605],
+    "westerville":[40.1262,-82.9291],"medina":[41.1440,-81.8646],"westlake":[41.4553,-81.9179],
+    "brunswick":[41.2381,-81.8418],"dublin":[40.1023,-83.1141],"huber heights":[39.8437,-84.1249],
+    "grove city":[39.8817,-83.0927],"beachwood":[41.4645,-81.5082],"solon":[41.3895,-81.4415],
+    "findlay":[41.0442,-83.6499],"lancaster":[39.7137,-82.5996],"marysville":[40.2334,-83.3527],
+    "mason":[39.3601,-84.3099],"reynoldsburg":[39.9556,-82.8163],"zanesville":[39.9401,-82.0132],
+    "stow":[41.1595,-81.4407],"twinsburg":[41.3123,-81.4407],"gahanna":[40.0170,-82.8690],
+    "north olmsted":[41.4154,-81.9199],"north royalton":[41.3131,-81.7229],"fairborn":[39.8237,-84.0324],
+    "avon lake":[41.4998,-82.0268],"avon":[41.4515,-82.0352],"shaker heights":[41.4731,-81.5368],
+    "north ridgeville":[41.3887,-82.0182],"independence":[41.3870,-81.6388],"willoughby":[41.6395,-81.4071],
+    "sandusky":[41.4553,-82.7079],"chillicothe":[39.3331,-82.9824],"marietta":[39.4151,-81.4549],
+    "athens":[39.3292,-82.1013],"gallipolis":[38.8201,-82.1977],"steubenville":[40.3698,-80.6340],
+    "portsmouth":[38.7318,-82.9977],"ironton":[38.5370,-82.6824],"ashtabula":[41.8651,-80.7898],
+    "ravenna":[41.1567,-81.2424],"kent":[41.1534,-81.3579],"alliance":[40.9153,-81.1043],
+    "massillon":[40.7967,-81.5115],"wooster":[40.8051,-81.9357],"ashland":[40.8684,-82.3180],
+    "celina":[40.5487,-84.5699],"wapakoneta":[40.5637,-84.1941],"bellefontaine":[40.3609,-83.7596],
+    "urbana":[40.1083,-83.7540],"piqua":[40.1548,-84.2352],"sidney":[40.2848,-84.1552],
+    "troy":[40.0398,-84.2030],"tiffin":[41.1148,-83.1774],"fremont":[41.3501,-83.1224],
+    "defiance":[41.2837,-84.3560],"napoleon":[41.3942,-84.1249],"bryan":[41.4742,-84.5524],
+    "wauseon":[41.5498,-84.1436],"maumee":[41.5731,-83.6544],"perrysburg":[41.5567,-83.6271],
+    "bowling green":[41.3745,-83.6513],"norwalk":[41.2437,-82.6157],"cuyahoga falls":[41.1334,-81.4845],
+    "berea":[41.3662,-81.8543],"chagrin falls":[41.4270,-81.3907],"aurora":[41.3148,-81.3457],
+    "hiram":[41.3148,-81.1457],"bristolville":[41.4109,-80.8693],"thompson":[41.6748,-81.0582],
+    "navarre":[40.7513,-81.4805],"hartville":[40.9648,-81.3382],"north canton":[40.8759,-81.4010],
+    "woodville":[41.4502,-83.3632],"delphos":[40.8448,-84.3441],"stryker":[41.5015,-84.4088],
+    "lyons":[41.6937,-84.0716],"seaman":[38.9276,-83.5638],"felicity":[38.8409,-84.1005],
+    "bethel":[38.9640,-84.0788],"williamsburg":[39.0534,-84.0499],"georgetown":[38.8665,-83.9074],
+    "sunbury":[40.2426,-82.8588],"johnstown":[40.1498,-82.6849],"pickerington":[39.9001,-82.7524],
+    "circleville":[39.6023,-82.9475],"mt. vernon":[40.3931,-82.4824],"mt vernon":[40.3931,-82.4824],
+    "trenton":[39.4806,-84.4699],"oxford":[39.5070,-84.7449],"yellow springs":[39.8034,-83.8874],
+    "north ridgeville":[41.3887,-82.0182],"cuyahoga falls":[41.1334,-81.4845]
+  };
+  if(CITIES[q])return{lat:CITIES[q][0],lng:CITIES[q][1]};
+  // partial match on cities table
+  const cityKey=Object.keys(CITIES).find(k=>k.includes(q)||q.includes(k));
+  if(cityKey)return{lat:CITIES[cityKey][0],lng:CITIES[cityKey][1]};
+  return null;
+}
+
+// -- Partial render helpers (avoid full re-render for search/radius) -----------
+function renderCards(){
+  const evs=filtered();
+  const main=document.getElementById("cards-area");
+  if(main){
+    if(state.view==="list") main.innerHTML=listHtml(evs);
+    else if(state.view==="calendar") main.innerHTML=calHtml(evs);
+    else if(state.view==="map") main.innerHTML=`<div id="map" style="height:460px;border-radius:16px;overflow:hidden;border:2px solid #e2e8f0;position:relative;"></div><div class="map-legend"><span><span class="legend-dot" style="background:#dc2626"></span>In 3 days or less</span><span><span class="legend-dot" style="background:#ea580c"></span>Within 10 days</span><span><span class="legend-dot" style="background:#2563eb"></span>Later</span></div>`;
+  }
+  const note=document.getElementById("result-note");
+  if(note)note.innerHTML=`${evs.length} event${evs.length!==1?"s":""} found${hasFilters()?` &nbsp;&#183;&nbsp; <a id="clear-link" style="color:#2563eb;cursor:pointer;font-weight:600;text-decoration:none;">clear filters</a>`:""}`;
+  const cl=document.getElementById("clear-link");if(cl)cl.addEventListener("click",clearFilters);
+  const cl2=document.getElementById("clear-btn2");if(cl2)cl2.addEventListener("click",clearFilters);
+  document.querySelectorAll(".view-btn").forEach(b=>{b.onclick=()=>{state.view=b.dataset.view;render();};});
+  bindCardEvents();
+  if(state.view==="map") requestAnimationFrame(()=>requestAnimationFrame(()=>initMap()));
+}
+
+function bindCardEvents(){
+  document.querySelectorAll(".card,.rsvp-btn,.cal-ev").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const id=parseInt(b.dataset.id);
+    const ev=EVENTS.find(x=>x.id===id);
+    if(!ev)return;
+    state.modal=ev;state.modalStep=rsvps[id]?2:1;state.modalErr="";
+    const ov=document.getElementById("modal-area");
+    if(ov){ov.innerHTML=modalHtml();bindModalEvents();}
+  }));
+  const cp=document.getElementById("cal-prev");if(cp)cp.addEventListener("click",()=>{state.calMonth--;if(state.calMonth<0){state.calMonth=11;state.calYear--;}renderCards();});
+  const cn=document.getElementById("cal-next");if(cn)cn.addEventListener("click",()=>{state.calMonth++;if(state.calMonth>11){state.calMonth=0;state.calYear++;}renderCards();});
+}
+
+function bindModalEvents(){
+  const $=id=>document.getElementById(id);
+  const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn);};
+  const closeModal=()=>{state.modal=null;state.modalStep=1;state.modalErr="";const ov=$("modal-area");if(ov)ov.innerHTML="";};
+  on("modal-close","click",closeModal);
+  on("modal-close2","click",closeModal);
+  on("overlay","click",e=>{if(e.target.id==="overlay")closeModal();});
+  on("modal-submit","click",()=>{
+    const name=($("m-name")||{}).value||"";
+    const email=($("m-email")||{}).value||"";
+    if(!name.trim()){state.modalErr="Please enter your name.";state.modalName=name;state.modalEmail=email;const ov=$("modal-area");if(ov){ov.innerHTML=modalHtml();bindModalEvents();}return;}
+    if(!email.includes("@")){state.modalErr="Please enter a valid email.";state.modalName=name;state.modalEmail=email;const ov=$("modal-area");if(ov){ov.innerHTML=modalHtml();bindModalEvents();}return;}
+    rsvps[state.modal.id]={name,email};saveR(rsvps);
+    state.modalName=name;state.modalEmail=email;state.modalStep=2;
+    const ov=$("modal-area");if(ov){ov.innerHTML=modalHtml();bindModalEvents();}
+  });
+  on("dl-ics","click",()=>dlICS(state.modal,state.modalName));
+}
+
+// -- Events binding ------------------------------------------------------------
+function bindEvents(){
+  const $=id=>document.getElementById(id);
+  const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn);};
+
+  // Search: update state without full re-render, just patch cards
+  const searchEl=$("search");
+  if(searchEl){
+    searchEl.addEventListener("input",e=>{
+      state.search=e.target.value;
+      // clear radius when typing keyword search
+      state.radiusLat=null;state.radiusLng=null;state.radiusActive=false;
+      const badge=$("radius-badge");if(badge)badge.style.display="none";
+      renderCards();
+      // restore focus
+      const s2=$("search");if(s2){s2.focus();const len=s2.value.length;s2.setSelectionRange(len,len);}
+    });
+  }
+
+  // Radius search
+  const radiusInput=$("radius-input");
+  const radiusBtn=$("radius-btn");
+  const radiusMi=$("radius-miles");
+  if(radiusBtn){
+    radiusBtn.addEventListener("click",async()=>{
+      const addr=(radiusInput||{}).value||"";
+      const miles=parseInt((radiusMi||{}).value||"25");
+      if(!addr.trim())return;
+      radiusBtn.textContent="Searching...";radiusBtn.disabled=true;
+      const coords=await geocodeAddress(addr);
+      radiusBtn.textContent="Search";radiusBtn.disabled=false;
+      if(!coords){alert("Could not find that location. Try a city name or zip code.");return;}
+      state.radiusLat=coords.lat;state.radiusLng=coords.lng;state.radiusMiles=miles;state.radiusActive=true;
+      state.radiusLabel=addr;
+      state.search="";
+      render();
+    });
+  }
+  const clearRadius=$("clear-radius");
+  if(clearRadius)clearRadius.addEventListener("click",()=>{state.radiusActive=false;state.radiusLat=null;state.radiusLng=null;state.radiusLabel="";render();});
+  if(radiusInput)radiusInput.addEventListener("keydown",e=>{if(e.key==="Enter"&&radiusBtn)radiusBtn.click();});
+
+  // Filters use inline onchange handlers in HTML - no need to bind here
+  on("clear-btn","click",clearFilters);
+
+  // add-submit handled by inline onclick -> submitNewEvent()
+  document.querySelectorAll(".view-btn").forEach(b=>{b.onclick=()=>{state.view=b.dataset.view;render();};});
+  document.querySelectorAll(".week-btn").forEach(b=>b.addEventListener("click",()=>{const w=parseInt(b.dataset.week);state.week=state.week===w?"all":w;renderCards();}));
+  bindCardEvents();
+}
+
+// -- Map -----------------------------------------------------------------------
+// -- Map: Detailed SVG Ohio road map + synced event dots ----------------------
+function initMap(){
+  const el=document.getElementById("map");
+  if(!el)return;
+  el.innerHTML="";
+  el.style.position="relative";
+  el.style.borderRadius="14px";
+  el.style.overflow="hidden";
+  const W=el.offsetWidth||820, H=el.offsetHeight||460;
+
+  // Web Mercator projection - exact same math as OSM/Google Maps
+  function project(lat,lng,v){
+    const S=Math.pow(2,v.zoom)*256;
+    const wx=(lng+180)/360*S;
+    const sL=Math.sin(lat*Math.PI/180);
+    const wy=(0.5-Math.log((1+sL)/(1-sL))/(4*Math.PI))*S;
+    const cx=(v.lng+180)/360*S;
+    const sC=Math.sin(v.lat*Math.PI/180);
+    const cy=(0.5-Math.log((1+sC)/(1-sC))/(4*Math.PI))*S;
+    return{x:W/2+(wx-cx), y:H/2+(wy-cy)};
+  }
+
+  function makePath(pts,v){
+    return pts.map(function(p,i){
+      const pos=project(p[0],p[1],v);
+      return(i===0?"M":"L")+pos.x.toFixed(1)+","+pos.y.toFixed(1);
+    }).join(" ");
+  }
+
+  let view={lat:40.4,lng:-82.7,zoom:7};
+  if(state.radiusActive&&state.radiusLat){
+    view={lat:state.radiusLat,lng:state.radiusLng,
+      zoom:state.radiusMiles<=10?12:state.radiusMiles<=25?11:state.radiusMiles<=50?10:9};
+  }
+
+  // Ohio state border
+  const OHIO=[[41.978,-80.519],[41.978,-80.900],[41.500,-80.900],[41.500,-80.519],[40.638,-80.519],[40.307,-80.519],[39.610,-80.860],[39.380,-81.350],[39.050,-81.757],[38.760,-82.217],[38.584,-82.594],[38.418,-82.594],[38.418,-82.740],[38.418,-83.142],[38.780,-83.677],[38.780,-84.432],[39.090,-84.432],[39.308,-84.432],[39.550,-84.432],[39.627,-84.820],[39.755,-84.820],[39.755,-84.807],[39.948,-84.820],[39.948,-84.432],[40.189,-84.432],[40.357,-84.820],[40.484,-84.820],[40.484,-84.806],[40.553,-84.806],[40.726,-84.432],[40.990,-84.432],[40.992,-84.806],[40.992,-84.820],[41.168,-84.820],[41.168,-84.806],[41.273,-84.806],[41.394,-84.806],[41.453,-84.793],[41.453,-84.820],[41.530,-84.820],[41.530,-84.806],[41.696,-84.806],[41.760,-84.820],[41.978,-84.820],[41.978,-80.519]];
+
+  // Lake Erie
+  const ERIE=[[41.978,-80.519],[42.4,-80.519],[42.4,-84.82],[41.978,-84.82],[41.760,-84.820],[41.696,-84.806],[41.530,-84.806],[41.530,-84.820],[41.453,-84.820],[41.453,-84.793],[41.394,-84.806],[41.273,-84.806],[41.168,-84.806],[41.168,-84.820],[40.992,-84.820],[40.992,-84.806],[40.990,-84.432],[40.726,-84.432],[40.553,-84.806],[40.484,-84.806],[40.484,-84.820],[40.357,-84.820],[40.189,-84.432],[39.948,-84.432],[39.948,-84.820],[39.755,-84.807],[39.755,-84.820],[39.627,-84.820],[39.550,-84.432],[39.308,-84.432],[39.090,-84.432],[38.780,-84.432],[38.780,-83.677],[38.418,-83.142],[38.418,-82.740],[38.418,-82.594],[38.584,-82.594],[38.760,-82.217],[39.050,-81.757],[39.380,-81.350],[39.610,-80.860],[40.307,-80.519],[40.638,-80.519],[41.500,-80.519],[41.500,-80.900],[41.978,-80.900],[41.978,-80.519]];
+
+  // Neighboring states outline (rough)
+  const NEIGHBORS=[[42.5,-84.82],[42.5,-80.0],[38.0,-80.0],[38.0,-84.82],[42.5,-84.82]];
+
+  // County borders (88 Ohio counties approximated)
+  const COUNTY_BORDERS=[
+    // North-south county lines (lng, lat_start, lat_end) - approximate
+    [[41.98,-80.52],[41.27,-80.52]],[[41.27,-80.52],[41.00,-80.52]],[[41.00,-80.52],[40.64,-80.52]],
+    [[41.98,-80.97],[41.00,-80.97]],[[41.00,-80.97],[40.06,-80.97]],
+    [[41.98,-81.35],[41.27,-81.35]],[[41.27,-81.35],[40.92,-81.35]],[[40.92,-81.35],[40.64,-81.35]],
+    [[41.98,-81.72],[41.27,-81.72]],[[41.27,-81.72],[40.92,-81.72]],
+    [[41.98,-82.17],[41.12,-82.17]],[[41.12,-82.17],[40.72,-82.17]],
+    [[41.98,-82.72],[41.12,-82.72]],[[41.12,-82.72],[40.72,-82.72]],[[40.72,-82.72],[40.06,-82.72]],
+    [[41.50,-83.00],[40.92,-83.00]],[[40.92,-83.00],[40.40,-83.00]],[[40.40,-83.00],[39.72,-83.00]],
+    [[41.50,-83.45],[40.92,-83.45]],[[40.92,-83.45],[40.40,-83.45]],
+    [[41.50,-83.88],[40.92,-83.88]],[[40.92,-83.88],[40.40,-83.88]],[[40.40,-83.88],[39.72,-83.88]],
+    [[41.50,-84.35],[40.80,-84.35]],[[40.80,-84.35],[40.20,-84.35]],
+    [[41.50,-84.80],[41.12,-84.80]],
+    // East-west county lines (lat, lng_start, lng_end)
+    [[41.50,-84.82],[41.50,-80.52]],
+    [[41.27,-84.82],[41.27,-80.52]],
+    [[41.00,-84.82],[41.00,-80.52]],
+    [[40.72,-84.82],[40.72,-80.97]],
+    [[40.40,-84.82],[40.40,-80.97]],
+    [[40.06,-84.45],[40.06,-80.97]],
+    [[39.72,-84.22],[39.72,-80.97]],
+    [[39.40,-84.22],[39.40,-81.27]],
+    [[39.06,-84.45],[39.06,-81.62]],
+    [[38.78,-84.45],[38.78,-82.60]],
+  ];
+
+  // Major roads
+  const ROADS=[
+    // Interstates
+    {pts:[[41.48,-81.68],[41.15,-81.90],[40.80,-82.20],[40.40,-82.65],[40.10,-82.85],[39.96,-82.99],[39.72,-83.20],[39.42,-83.75],[39.10,-84.20],[39.10,-84.51]],c:"#f59e0b",w:2.2,dash:""},
+    {pts:[[41.66,-83.55],[41.00,-83.78],[40.40,-83.90],[39.90,-84.18],[39.76,-84.19],[39.20,-84.40],[39.10,-84.51]],c:"#f59e0b",w:2.2,dash:""},
+    {pts:[[41.49,-81.69],[41.15,-81.58],[41.08,-81.52],[40.80,-81.38],[40.50,-81.40],[40.20,-81.50]],c:"#f59e0b",w:2,dash:""},
+    {pts:[[41.97,-80.52],[41.65,-81.20],[41.55,-81.55],[41.50,-81.70],[41.42,-81.92],[41.38,-82.10],[41.35,-82.60],[41.45,-83.10],[41.55,-83.45],[41.55,-83.88],[41.50,-84.35],[41.45,-84.80]],c:"#f59e0b",w:2.2,dash:""},
+    {pts:[[39.96,-80.70],[39.90,-81.50],[39.88,-82.05],[39.96,-82.99],[39.96,-83.40],[39.90,-83.82],[39.76,-84.19]],c:"#f59e0b",w:2.2,dash:""},
+    {pts:[[41.10,-80.65],[41.08,-81.00],[41.08,-81.52]],c:"#f59e0b",w:1.8,dash:""},
+    {pts:[[41.08,-81.52],[41.08,-81.90],[41.05,-82.30],[41.05,-82.75],[41.10,-83.10],[41.12,-83.45]],c:"#f59e0b",w:1.8,dash:""},
+    // US Routes
+    {pts:[[40.92,-80.52],[40.88,-81.00],[40.85,-81.50],[40.80,-82.05],[40.75,-82.55],[40.68,-83.10],[40.60,-83.60],[40.55,-84.00],[40.50,-84.45]],c:"#6b7280",w:1.3,dash:""},
+    {pts:[[41.66,-83.55],[41.40,-83.55],[41.15,-83.55],[40.80,-83.50],[40.50,-83.40],[39.96,-82.99],[39.72,-82.80],[39.40,-82.60],[39.10,-82.30]],c:"#6b7280",w:1.1,dash:""},
+    {pts:[[40.00,-82.05],[39.90,-82.35],[39.72,-82.60],[39.55,-82.95],[39.35,-83.30],[39.15,-83.55],[38.95,-83.70]],c:"#6b7280",w:1,dash:""},
+    {pts:[[41.66,-83.55],[41.55,-83.90],[41.50,-84.35],[41.40,-84.82]],c:"#6b7280",w:1,dash:""},
+    {pts:[[40.80,-81.38],[40.60,-81.58],[40.40,-81.80],[40.20,-82.05],[40.06,-82.32]],c:"#6b7280",w:1,dash:""},
+    // State Route 2 along Lake Erie
+    {pts:[[41.50,-80.52],[41.52,-80.80],[41.55,-81.20],[41.57,-81.50],[41.60,-81.80],[41.62,-82.00],[41.60,-82.35],[41.55,-82.70],[41.47,-82.72],[41.45,-83.00],[41.45,-83.30],[41.47,-83.60]],c:"#9ca3af",w:0.9,dash:""},
+  ];
+
+  // Cities with populations for sizing
+  const CITIES=[
+    {n:"Cleveland",lat:41.499,lng:-81.694,s:3},{n:"Columbus",lat:39.961,lng:-82.999,s:3},
+    {n:"Cincinnati",lat:39.103,lng:-84.512,s:3},{n:"Toledo",lat:41.664,lng:-83.555,s:2},
+    {n:"Akron",lat:41.081,lng:-81.519,s:2},{n:"Dayton",lat:39.759,lng:-84.192,s:2},
+    {n:"Youngstown",lat:41.100,lng:-80.649,s:1},{n:"Canton",lat:40.799,lng:-81.378,s:1},
+    {n:"Lorain",lat:41.452,lng:-82.182,s:1},{n:"Lima",lat:40.743,lng:-84.105,s:1},
+    {n:"Mansfield",lat:40.758,lng:-82.520,s:1},{n:"Zanesville",lat:39.940,lng:-82.013,s:1},
+    {n:"Newark",lat:40.058,lng:-82.401,s:1},{n:"Findlay",lat:41.044,lng:-83.650,s:1},
+    {n:"Chillicothe",lat:39.333,lng:-82.982,s:1},{n:"Marietta",lat:39.415,lng:-81.455,s:1},
+    {n:"Athens",lat:39.329,lng:-82.101,s:1},{n:"Sandusky",lat:41.455,lng:-82.708,s:1},
+    {n:"Elyria",lat:41.368,lng:-82.107,s:1},{n:"Medina",lat:41.144,lng:-81.864,s:1},
+    {n:"Wooster",lat:40.805,lng:-81.936,s:1},{n:"Steubenville",lat:40.370,lng:-80.634,s:1},
+    {n:"Defiance",lat:41.284,lng:-84.356,s:1},{n:"Portsmouth",lat:38.732,lng:-82.998,s:1},
+  ];
+
+  function buildMapSVG(v){
+    const ohioD=makePath(OHIO,v)+" Z";
+    const erieD=makePath(ERIE,v)+" Z";
+    const neighborD=makePath(NEIGHBORS,v)+" Z";
+
+    // County lines
+    const countyPaths=COUNTY_BORDERS.map(function(pts){
+      return'<path d="'+makePath(pts,v)+'" fill="none" stroke="#c8baa0" stroke-width="0.6"/>';
+    }).join("");
+
+    // Roads - render order: state routes, US, then interstates
+    const roadPaths=ROADS.map(function(r){
+      const d=makePath(r.pts,v);
+      // Casing (darker outline)
+      return'<path d="'+d+'" fill="none" stroke="#fff" stroke-width="'+(r.w+2)+'" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>'
+        +'<path d="'+d+'" fill="none" stroke="'+r.c+'" stroke-width="'+r.w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+    }).join("");
+
+    // Interstate shields
+    const shields=[];
+    const interstateSegments=[
+      {n:"71",lat:40.4,lng:-82.85},{n:"75",lat:40.6,lng:-83.92},
+      {n:"77",lat:40.95,lng:-81.45},{n:"90",lat:41.55,lng:-82.60},
+      {n:"70",lat:39.95,lng:-83.40},{n:"76",lat:41.08,lng:-81.20},
+    ];
+    interstateSegments.forEach(function(s){
+      const pos=project(s.lat,s.lng,v);
+      if(pos.x>10&&pos.x<W-10&&pos.y>10&&pos.y<H-10){
+        shields.push('<rect x="'+(pos.x-9).toFixed(1)+'" y="'+(pos.y-7).toFixed(1)+'" width="18" height="14" rx="3" fill="#1a56db"/>');
+        shields.push('<text x="'+pos.x.toFixed(1)+'" y="'+(pos.y+4).toFixed(1)+'" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="sans-serif">'+s.n+'</text>');
+      }
+    });
+
+    // Cities
+    const cityEls=CITIES.map(function(c){
+      const pos=project(c.lat,c.lng,v);
+      if(pos.x<-5||pos.x>W+5||pos.y<-5||pos.y>H+5)return"";
+      const r=c.s===3?6:c.s===2?4:3;
+      const fs=c.s===3?11.5:c.s===2?10:9;
+      const fw=c.s>=2?"700":"600";
+      const dx=pos.x>W*0.78?-(r+5):r+5;
+      const anchor=pos.x>W*0.78?"end":"start";
+      return'<circle cx="'+pos.x.toFixed(1)+'" cy="'+pos.y.toFixed(1)+'" r="'+(r+1.5)+'" fill="rgba(255,255,255,0.9)"/>'
+        +'<circle cx="'+pos.x.toFixed(1)+'" cy="'+pos.y.toFixed(1)+'" r="'+r+'" fill="'+(c.s===3?"#374151":c.s===2?"#6b7280":"#9ca3af")+'" stroke="#fff" stroke-width="1"/>'
+        +'<text x="'+(pos.x+dx).toFixed(1)+'" y="'+(pos.y+4).toFixed(1)+'" text-anchor="'+anchor
+        +'" font-size="'+fs+'" font-weight="'+fw+'" fill="#111827" font-family="Outfit,sans-serif"'
+        +' paint-order="stroke" stroke="#f5f0e0" stroke-width="3" stroke-linejoin="round">'+c.n+'</text>';
+    }).join("");
+
+    // Lake Erie label position
+    const eriePos=project(42.0,-82.5,v);
+
+    return'<svg id="map-bg" width="'+W+'" height="'+H
+      +'" style="position:absolute;top:0;left:0;border-radius:14px;" xmlns="http://www.w3.org/2000/svg">'
+      +'<defs>'
+        +'<filter id="sh" x="-10%" y="-10%" width="120%" height="120%">'
+          +'<feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.3)"/>'
+        +'</filter>'
+        +'<clipPath id="ohio-clip"><path d="'+ohioD+'"/></clipPath>'
+        +'<clipPath id="erie-clip"><path d="'+erieD+'"/></clipPath>'
+        +'<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
+          +'<stop offset="0%" stop-color="#c8dff5"/><stop offset="100%" stop-color="#a8c8e8"/>'
+        +'</linearGradient>'
+        +'<linearGradient id="land-oh" x1="0" y1="0" x2="0" y2="1">'
+          +'<stop offset="0%" stop-color="#f0ead8"/><stop offset="100%" stop-color="#e8dfc8"/>'
+        +'</linearGradient>'
+        +'<linearGradient id="land-nb" x1="0" y1="0" x2="0" y2="1">'
+          +'<stop offset="0%" stop-color="#ddd8c8"/><stop offset="100%" stop-color="#d0cbb8"/>'
+        +'</linearGradient>'
+      +'</defs>'
+
+      // Sky/water background
+      +'<rect width="'+W+'" height="'+H+'" fill="url(#sky)" rx="14"/>'
+
+      // Neighboring states
+      +'<rect width="'+W+'" height="'+H+'" fill="url(#land-nb)"/>'
+
+      // Ohio state fill
+      +'<path d="'+ohioD+'" fill="url(#land-oh)" filter="url(#sh)"/>'
+
+      // County lines inside Ohio
+      +'<g clip-path="url(#ohio-clip)">'+countyPaths+'</g>'
+
+      // Roads (drawn on top of counties, clipped to visible area)
+      +roadPaths
+
+      // Ohio border on top
+      +'<path d="'+ohioD+'" fill="none" stroke="#9a8060" stroke-width="1.8" stroke-linejoin="round"/>'
+
+      // Lake Erie
+      +'<path d="'+erieD+'" fill="url(#sky)" stroke="#78a8c8" stroke-width="1.2"/>'
+
+      // Crosshatch texture on Erie
+      +'<g clip-path="url(#erie-clip)" opacity="0.15">'
+        +'<path d="M0,0 L'+W+','+H+' M-50,0 L'+W+','+(H+50)+' M0,-50 L'+(W+50)+','+H+'" stroke="#4a7ea5" stroke-width="8"/>'
+        +'<path d="M'+W+',0 L0,'+H+' M'+(W+50)+',0 L0,'+(H+50)+' M'+W+',-50 L-50,'+H+'" stroke="#4a7ea5" stroke-width="8"/>'
+      +'</g>'
+
+      // Lake Erie label
+      +(eriePos.x>0&&eriePos.x<W&&eriePos.y>0&&eriePos.y<H
+        ?'<text x="'+eriePos.x.toFixed()+'" y="'+eriePos.y.toFixed()+'" text-anchor="middle" font-size="13" font-style="italic" fill="#2c6090" font-family="Georgia,serif" font-weight="600" opacity="0.9">Lake Erie</text>':"")
+
+      // Interstate shields
+      +shields.join("")
+
+      // City markers
+      +cityEls
+
+      +'</svg>';
+  }
+
+  function buildDotSVG(v){
+    const evs=filtered();
+    const grp={};
+    evs.filter(function(e){return e.lat;}).forEach(function(e){
+      const k=Math.round(e.lat*600)+","+Math.round(e.lng*600);
+      if(!grp[k])grp[k]=[];grp[k].push(e);
+    });
+
+    let rc="";
+    if(state.radiusActive&&state.radiusLat){
+      const c=project(state.radiusLat,state.radiusLng,v);
+      const e2=project(state.radiusLat,state.radiusLng+state.radiusMiles/54,v);
+      const r=Math.abs(e2.x-c.x);
+      rc='<circle cx="'+c.x.toFixed(1)+'" cy="'+c.y.toFixed(1)+'" r="'+r.toFixed(1)
+        +'" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="2" stroke-dasharray="6,4"/>';
+    }
+
+    const dots=Object.values(grp).map(function(evs2){
+      const ev=evs2[0];
+      const pos=project(ev.lat,ev.lng,v);
+      if(pos.x<-30||pos.x>W+30||pos.y<-30||pos.y>H+30)return"";
+      const d=daysUntil(ev.date);
+      const col=d<=3?"#dc2626":d<=10?"#ea580c":"#2563eb";
+      const r=evs2.length>5?18:evs2.length>2?15:13;
+      const lbl=evs2.length>1?String(evs2.length):fmtMed(ev.date);
+      const fs=evs2.length>1?10:7;
+      const tip=(ev.city+": "+fmtShort(ev.date)+" "+fmtTime(ev.time)
+        +(evs2.length>1?" ("+evs2.length+" events)":"")).replace(/"/g,"&quot;");
+      return'<g class="ev-pin" data-id="'+ev.id+'" data-tip="'+tip+'" style="cursor:pointer">'
+        +'<circle cx="'+pos.x.toFixed(1)+'" cy="'+(pos.y+2).toFixed(1)+'" r="'+r+'" fill="rgba(0,0,0,0.2)"/>'
+        +'<circle cx="'+pos.x.toFixed(1)+'" cy="'+pos.y.toFixed(1)+'" r="'+r+'" fill="'+col+'" stroke="#fff" stroke-width="2.5"/>'
+        +'<text x="'+pos.x.toFixed(1)+'" y="'+(pos.y+0.5).toFixed(1)+'" text-anchor="middle" dominant-baseline="middle"'
+        +' fill="#fff" font-size="'+fs+'" font-weight="800" font-family="Outfit,sans-serif" pointer-events="none">'+lbl+'</text>'
+        +'</g>';
+    }).join("");
+
+    return'<svg id="dot-layer" width="'+W+'" height="'+H
+      +'" style="position:absolute;top:0;left:0;pointer-events:all;" xmlns="http://www.w3.org/2000/svg">'
+      +rc+dots+'</svg>';
+  }
+
+  function redraw(v){
+    el.querySelectorAll("svg,.map-tip").forEach(function(n){n.remove();});
+    el.insertAdjacentHTML("beforeend",buildMapSVG(v));
+    el.insertAdjacentHTML("beforeend",buildDotSVG(v));
+    bindPins();
+  }
+
+  function bindPins(){
+    const tip=document.createElement("div");
+    tip.className="map-tip";
+    tip.style.cssText="position:absolute;background:#fff;border-radius:10px;padding:9px 14px;"
+      +"font-size:12px;box-shadow:0 4px 20px rgba(0,0,0,.2);pointer-events:none;display:none;"
+      +"z-index:20;max-width:280px;line-height:1.5;font-family:Outfit,sans-serif;white-space:nowrap;";
+    el.appendChild(tip);
+    el.querySelectorAll(".ev-pin").forEach(function(pin){
+      pin.addEventListener("mouseenter",function(){
+        const c=pin.querySelectorAll("circle")[1];
+        const cx=parseFloat(c.getAttribute("cx")),cy=parseFloat(c.getAttribute("cy"));
+        tip.textContent=pin.dataset.tip;tip.style.display="block";
+        tip.style.left=Math.min(cx+16,W-290)+"px";tip.style.top=Math.max(cy-48,8)+"px";
+      });
+      pin.addEventListener("mouseleave",function(){tip.style.display="none";});
+      pin.addEventListener("click",function(){
+        const ev=EVENTS.find(function(e){return e.id===parseInt(pin.dataset.id);});
+        if(!ev)return;
+        state.modal=ev;state.modalStep=rsvps[ev.id]?2:1;state.modalErr="";
+        const ov=document.getElementById("modal-area");
+        if(ov){ov.innerHTML=modalHtml();bindModalEvents();}
+      });
+    });
+  }
+
+  // Pan by dragging
+  let drag=false,ds={x:0,y:0},vs={lat:0,lng:0};
+  el.addEventListener("mousedown",function(e){
+    if(e.target.closest(".ev-pin")||e.target.closest("button"))return;
+    drag=true;el.style.cursor="grabbing";
+    ds={x:e.clientX,y:e.clientY};vs={lat:view.lat,lng:view.lng};
+  });
+  window.addEventListener("mouseup",function(){drag=false;el.style.cursor="grab";});
+  window.addEventListener("mousemove",function(e){
+    if(!drag)return;
+    const degPerPx=(360/Math.pow(2,view.zoom))/256;
+    view.lng=vs.lng-(e.clientX-ds.x)*degPerPx;
+    view.lat=vs.lat+(e.clientY-ds.y)*degPerPx*0.75;
+    redraw(view);
+  });
+
+  // Zoom with scroll
+  el.addEventListener("wheel",function(e){
+    e.preventDefault();
+    view.zoom=Math.max(5,Math.min(14,view.zoom+(e.deltaY<0?1:-1)));
+    redraw(view);
+  },{passive:false});
+
+  // Zoom buttons
+  const zw=document.createElement("div");
+  zw.style.cssText="position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px;z-index:10;";
+  [["+",1],["-",-1]].forEach(function(pair){
+    const b=document.createElement("button");b.textContent=pair[0];
+    b.style.cssText="width:32px;height:32px;border-radius:7px;border:none;background:#fff;"
+      +"font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25);color:#1e3a5f;line-height:1;";
+    b.addEventListener("click",function(){view.zoom=Math.max(5,Math.min(14,view.zoom+pair[1]));redraw(view);});
+    zw.appendChild(b);
+  });
+  el.appendChild(zw);
+
+  // Reset button
+  const rb=document.createElement("button");rb.textContent="Reset view";
+  rb.style.cssText="position:absolute;top:10px;left:10px;padding:6px 12px;border-radius:7px;"
+    +"border:none;background:#fff;font-size:11px;font-weight:700;cursor:pointer;"
+    +"box-shadow:0 2px 6px rgba(0,0,0,.2);color:#1e3a5f;z-index:10;";
+  rb.addEventListener("click",function(){
+    view={lat:40.4,lng:-82.7,zoom:7};
+    if(state.radiusActive&&state.radiusLat){view.lat=state.radiusLat;view.lng=state.radiusLng;view.zoom=11;}
+    redraw(view);
+  });
+  el.appendChild(rb);
+
+  el.style.cursor="grab";
+  redraw(view);
+}
+
+
+// -- Boot ----------------------------------------------------------------------
+
+function fullHtml(){
+  const evs=filtered();
+  const g=gone();
+  const totalShown=evs.length;
+  const thisWeekShown=evs.filter(e=>daysUntil(e.date)<=7).length;
+  return `
+<div class="hero">
+  <div class="hero-inner">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:1.5rem">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.55;margin-bottom:8px">Ban Data Centers in Ohio</div>
+        <h1>Find a petition<br><span>signing event near you.</span></h1>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" style="color:#60a5fa">${totalShown}</div><div class="l">${hasFilters()||state.radiusActive?"Matching":"Total"} events</div></div>
+        <div class="stat"><div class="n" style="color:#34d399">${thisWeekShown}</div><div class="l">This week</div></div>
+        <div class="stat"><div class="n" style="color:#f9a8d4">${g}</div><div class="l">You're going</div></div>
+      </div>
+    </div>
+    ${g>0?`<div class="going-badge" style="margin-bottom:8px">&#10003; You're going to ${g} event${g!==1?"s":""}</div>`:""}
+  </div>
+</div>
+
+<div class="filterbar">
+  <!-- Row 1: Location + View toggle -->
+  <div class="filterbar-inner">
+    <select id="sel-region" onchange="state.region=this.value;state.county='All Counties';state.city='All Cities';renderCards();">${REGIONS.map(r=>`<option${r===state.region?" selected":""}>${escHtml(r)}</option>`).join("")}</select>
+    <select id="sel-county" onchange="state.county=this.value;state.city='All Cities';renderCards();">${COUNTIES.map(c=>`<option${c===state.county?" selected":""}>${escHtml(c)}</option>`).join("")}</select>
+    <select id="sel-city" onchange="state.city=this.value;renderCards();">${CITIES.map(c=>`<option${c===state.city?" selected":""}>${escHtml(c)}</option>`).join("")}</select>
+    ${hasFilters()?`<button class="clear-btn" id="clear-btn">x Clear all</button>`:""}
+    <div class="view-toggle" style="margin-left:auto">
+      <button class="view-btn${state.view==="list"?" active":""}" data-view="list">List</button>
+      <button class="view-btn${state.view==="calendar"?" active":""}" data-view="calendar">Calendar</button>
+      <button class="view-btn${state.view==="map"?" active":""}" data-view="map">Map</button>
+    </div>
+  </div>
+  <!-- Row 2: Date, Time, Radius -->
+  <div style="max-width:980px;margin:0 auto;padding:.4rem 1.5rem .6rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #f1f5f9">
+    <!-- Date range -->
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="font-size:11px;font-weight:600;color:#64748b;white-space:nowrap">Date:</span>
+      <input id="date-from" type="date" value="${escHtml(state.dateFrom)}" onchange="state.dateFrom=this.value;renderCards();" style="height:32px;padding:0 8px;border-radius:20px;border:1.5px solid #e2e8f0;font-size:12px;font-family:inherit;outline:none;color:#374151"/>
+      <span style="font-size:11px;color:#94a3b8">to</span>
+      <input id="date-to" type="date" value="${escHtml(state.dateTo)}" onchange="state.dateTo=this.value;renderCards();" style="height:32px;padding:0 8px;border-radius:20px;border:1.5px solid #e2e8f0;font-size:12px;font-family:inherit;outline:none;color:#374151"/>
+    </div>
+    <!-- Divider -->
+    <div style="width:1px;height:20px;background:#e2e8f0"></div>
+    <!-- Time range -->
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="font-size:11px;font-weight:600;color:#64748b;white-space:nowrap">Time:</span>
+      <select id="time-from" onchange="state.timeFrom=this.value;renderCards();" style="height:32px;padding:0 8px;border-radius:20px;border:1.5px solid #e2e8f0;font-size:12px;font-family:inherit;outline:none;color:#374151;background:#fff">${timeOpts(state.timeFrom)}</select>
+      <span style="font-size:11px;color:#94a3b8">to</span>
+      <select id="time-to" onchange="state.timeTo=this.value;renderCards();" style="height:32px;padding:0 8px;border-radius:20px;border:1.5px solid #e2e8f0;font-size:12px;font-family:inherit;outline:none;color:#374151;background:#fff">${timeOpts(state.timeTo)}</select>
+    </div>
+    <!-- Divider -->
+    <div style="width:1px;height:20px;background:#e2e8f0"></div>
+    <!-- Day of week -->
+    <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">
+      <span style="font-size:11px;font-weight:600;color:#64748b;white-space:nowrap">Day:</span>
+      ${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d,i)=>`<button onclick="if(state.days.includes(${i})){state.days=state.days.filter(x=>x!==${i});}else{state.days=[...state.days,${i}];}renderCards();" style="height:28px;min-width:36px;padding:0 8px;border-radius:20px;border:1.5px solid ${state.days.includes(i)?"#2563eb":"#e2e8f0"};background:${state.days.includes(i)?"#eff6ff":"#fff"};color:${state.days.includes(i)?"#1d4ed8":"#64748b"};font-size:11px;font-weight:${state.days.includes(i)?700:400};cursor:pointer;font-family:inherit;">${d}</button>`).join("")}
+    </div>
+    <!-- Divider -->
+    <div style="width:1px;height:20px;background:#e2e8f0"></div>
+    <!-- Radius search -->
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="font-size:11px;font-weight:600;color:#64748b;white-space:nowrap">Near:</span>
+      <input id="radius-input" type="text" placeholder="City or zip code..." style="height:32px;padding:0 10px;border-radius:20px;border:1.5px solid #e2e8f0;font-size:12px;width:160px;outline:none;font-family:inherit"/>
+      <select id="radius-miles" style="height:32px;padding:0 8px;border-radius:20px;border:1.5px solid #e2e8f0;background:#fff;font-size:12px;font-family:inherit;outline:none">
+        <option value="10">10 mi</option>
+        <option value="25" selected>25 mi</option>
+        <option value="50">50 mi</option>
+        <option value="100">100 mi</option>
+      </select>
+      <button id="radius-btn" style="height:32px;padding:0 14px;border-radius:20px;border:none;background:#2563eb;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">Search</button>
+    </div>
+    ${state.radiusActive?`<span style="display:inline-flex;align-items:center;gap:5px;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px">Within ${state.radiusMiles} mi of "${escHtml(state.radiusLabel||"")}" <button id="clear-radius" style="background:none;border:none;cursor:pointer;color:#1d4ed8;font-size:15px;line-height:1;padding:0">&times;</button></span>`:""}
+  </div>
+  <!-- Active filter chips -->
+  ${(state.dateFrom||state.dateTo||state.timeFrom||state.timeTo||state.days.length)?`
+  <div style="max-width:980px;margin:0 auto;padding:0 1.5rem .5rem;display:flex;gap:6px;flex-wrap:wrap">
+    ${state.dateFrom?`<span style="background:#f0fdf4;color:#166534;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid #bbf7d0">From: ${fmtShort(state.dateFrom)}</span>`:""}
+    ${state.dateTo?`<span style="background:#f0fdf4;color:#166534;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid #bbf7d0">To: ${fmtShort(state.dateTo)}</span>`:""}
+    ${state.timeFrom?`<span style="background:#fdf4ff;color:#7e22ce;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid #e9d5ff">After: ${fmtTime(state.timeFrom)}</span>`:""}
+    ${state.timeTo?`<span style="background:#fdf4ff;color:#7e22ce;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid #e9d5ff">Before: ${fmtTime(state.timeTo)}</span>`:""}
+    ${state.days.length?`<span style="background:#fff7ed;color:#c2410c;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:1px solid #fed7aa">${state.days.map(d=>["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d]).join(", ")}</span>`:""}
+  </div>`:""}
+</div>
+
+<div class="main">
+  <p class="result-note" id="result-note">${evs.length} event${evs.length!==1?"s":""} found${hasFilters()||state.radiusActive?` &nbsp;&#183;&nbsp; <a id="clear-link" style="color:#2563eb;cursor:pointer;font-weight:600;text-decoration:none;">clear filters</a>`:""}</p>
+  <div id="cards-area">
+    ${state.view==="list"?listHtml(evs):""}
+    ${state.view==="calendar"?calHtml(evs):""}
+    ${state.view==="map"?`<div id="map" style="height:460px;border-radius:16px;overflow:hidden;border:2px solid #e2e8f0;position:relative;"></div><div class="map-legend"><span><span class="legend-dot" style="background:#dc2626"></span>In 3 days or less</span><span><span class="legend-dot" style="background:#ea580c"></span>Within 10 days</span><span><span class="legend-dot" style="background:#2563eb"></span>Later</span></div>`:""}
+  </div>
+  <div class="bottom-grid">
+    <div class="bottom-card bc-green">
+      <h3>Volunteer</h3>
+      <p>Join the movement and help collect signatures across Ohio.</p>
+      <a class="bc-btn" href="https://conserveohio.com/" target="_blank" rel="noopener">Visit ConserveOhio.com</a>
+    </div>
+    <div class="bottom-card bc-blue">
+      <h3>Add a signing event</h3>
+      <p>Hosting a signing? Add your location and time below.</p>
+      <div class="add-form">
+        <input id="add-name" type="text" placeholder="Location name (e.g. Westerville Library)" style="color:#1e3a5f;background:rgba(255,255,255,.9)"/>
+        <input id="add-location" type="text" placeholder="Street address" style="color:#1e3a5f;background:rgba(255,255,255,.9)"/>
+        <input id="add-city" type="text" placeholder="City, OH" style="color:#1e3a5f;background:rgba(255,255,255,.9)"/>
+        <input id="add-date" type="date" style="color:#1e3a5f;background:rgba(255,255,255,.9)"/>
+        <div class="row2">
+          <select id="add-start" style="height:38px;padding:0 10px;border-radius:8px;border:none;background:rgba(255,255,255,.9);color:#1e3a5f;font-size:13px;font-family:inherit;outline:none">
+            <option value="">Start time...</option>
+            ${(()=>{let o="";for(let h=0;h<24;h++)for(let m=0;m<60;m+=15){const v=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");const a=h>=12?"PM":"AM";const h12=h%12||12;o+=`<option value="${v}">${h12}:${m===0?"00":m} ${a}</option>`;}return o;})()}
+          </select>
+          <select id="add-end" style="height:38px;padding:0 10px;border-radius:8px;border:none;background:rgba(255,255,255,.9);color:#1e3a5f;font-size:13px;font-family:inherit;outline:none">
+            <option value="">End time...</option>
+            ${(()=>{let o="";for(let h=0;h<24;h++)for(let m=0;m<60;m+=15){const v=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");const a=h>=12?"PM":"AM";const h12=h%12||12;o+=`<option value="${v}">${h12}:${m===0?"00":m} ${a}</option>`;}return o;})()}
+          </select>
+        </div>
+        <textarea id="add-notes" placeholder="Notes (parking info, what to look for, weather plans...)" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:8px;border:none;background:rgba(255,255,255,.9);color:#1e3a5f;font-size:13px;font-family:inherit;outline:none;resize:vertical;min-height:72px;line-height:1.5;"></textarea>
+        <button class="submit-btn" onclick="submitNewEvent()">Add event</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="modal-area">${state.modal?modalHtml():""}</div>
+`;}
+
+
+function timeOpts(selectedVal){
+  let opts='<option value="">Any</option>';
+  for(let h=0;h<24;h++){
+    for(let m=0;m<60;m+=15){
+      const val=String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");
+      const ampm=h>=12?"PM":"AM";
+      const h12=h%12||12;
+      const label=h12+":"+(m===0?"00":m)+" "+ampm;
+      opts+=`<option value="${val}"${selectedVal===val?" selected":""}>${label}</option>`;
+    }
+  }
+  return opts;
+}
+
+function submitNewEvent(){
+  const nameEl=document.getElementById("add-name");
+  const loc=document.getElementById("add-location");
+  const city=document.getElementById("add-city");
+  const date=document.getElementById("add-date");
+  const start=document.getElementById("add-start");
+  const end=document.getElementById("add-end");
+  const notes=document.getElementById("add-notes");
+  if(!nameEl||!nameEl.value.trim()){alert("Please enter a location name.");return;}
+  if(!loc||!loc.value.trim()){alert("Please enter a street address.");return;}
+  if(!city||!city.value.trim()){alert("Please enter a city.");return;}
+  if(!date||!date.value){alert("Please select a date.");return;}
+  if(!start||!start.value){alert("Please select a start time.");return;}
+  if(!end||!end.value){alert("Please select an end time.");return;}
+  const cityVal=city.value.trim().replace(/,.*$/,"").trim();
+  const newEv={
+    id:Date.now(),
+    title:nameEl.value.trim(),
+    addr:loc.value.trim(),
+    city:cityVal,
+    county:"Unknown",region:"Unknown",
+    lat:null,lng:null,
+    date:date.value,
+    time:start.value,
+    end:end.value,
+    note:notes?notes.value.trim():""
+  };
+  const coords=geocodeAddress(cityVal)||geocodeAddress(loc.value.trim())||geocodeAddress(nameEl.value.trim());
+  if(coords&&coords.lat){newEv.lat=coords.lat;newEv.lng=coords.lng;}
+  else{newEv.lat=40.4+(Math.random()-0.5)*0.5;newEv.lng=-82.7+(Math.random()-0.5)*0.5;}
+  EVENTS.push(newEv);
+  EVENTS.sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time));
+  if(!CITIES.includes(cityVal)){CITIES.push(cityVal);CITIES.sort();}
+  // Persist to localStorage so it survives re-renders
+  const saved=loadCustomEvents();
+  saved.push(newEv);
+  saveCustomEvents(saved);
+  render();
+  setTimeout(()=>alert("Event added! It now appears in the list and map."),100);
+}
+
+state.radiusActive=false;state.radiusLat=null;state.radiusLng=null;state.radiusMiles=25;state.radiusLabel="";
+render();
+</script>
+</body>
+</html>
